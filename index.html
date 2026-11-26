@@ -4,33 +4,40 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- DÜZENLE: Sayfa Başlığı ve SEO Açıklaması -->
-  <title>Beyzanur Şengezer — Portfolyo & Özgeçmiş</title>
-  <meta name="description" content="Beyzanur Şengezer kişisel portfolyo, projeler ve özgeçmiş sayfası." />
+  <title>Beyzanur Şengezer — Strateji, Süreç &amp; Proje Yönetimi</title>
+  <meta name="description" content="Beyzanur Şengezer kişisel portfolyo, vaka analizleri ve özgeçmiş sayfası." />
   <meta property="og:title" content="Beyzanur Şengezer — Portfolyo & CV" />
-  <meta property="og:description" content="Beyzanur Şengezer kişisel portfolyo, projeler ve özgeçmiş sayfası." />
+  <meta property="og:description" content="Beyzanur Şengezer kişisel portfolyo, vaka analizleri ve özgeçmiş sayfası." />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Anton & Space Grotesk -->
+  <!-- Google Fonts: Syne, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0b0b0d;
-      --surface: #141417;
-      --line: rgba(255, 255, 255, 0.14);
-      --text: #f3f3f6;
-      --muted: #9a9aa4;
-      --faint: #63636e;
-      --light-bg: #f1efea;
-      --light-text: #111111;
-      --grad: linear-gradient(90deg, #7b5cff, #e05fd0 50%, #ff8a3d);
-      --accent-lav: #c9a4ff;
-      --max: 1280px;
-      --ease: cubic-bezier(0.19, 1, 0.22, 1);
-      --anton: "Anton", Impact, sans-serif;
-      --sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bg: #090c10;
+      --bg-elev: #11161d;
+      --bg-card: #141a23;
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.26);
+      --text: #f4f6f8;
+      --muted: #94a3b8;
+      --faint: #64748b;
+      --cream-bg: #f3efe6;
+      --cream-card: #ebe5d8;
+      --cream-text: #12151a;
+      --cream-muted: #475569;
+      --accent-cyan: #38bdf8;
+      --accent-mint: #34d399;
+      --accent-amber: #f59e0b;
+      --grad: linear-gradient(110deg, #38bdf8 0%, #34d399 52%, #f59e0b 100%);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --display: "Syne", sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
     }
 
     *, *::before, *::after {
@@ -50,7 +57,7 @@
       background: var(--bg);
       color: var(--text);
       font-size: 16px;
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
@@ -68,31 +75,21 @@
       cursor: pointer;
     }
 
-    /* GLOBAL CURSOR, GLOW & TRAIL */
-    #glow {
+    /* AMBIENT SPOTLIGHT & CUSTOM CURSOR */
+    #ambient-glow {
       position: fixed;
-      width: 560px;
-      height: 560px;
+      width: 620px;
+      height: 620px;
       border-radius: 50%;
       pointer-events: none;
       z-index: 1;
-      background: radial-gradient(circle, rgba(123, 92, 255, 0.16) 0%, rgba(224, 95, 208, 0.08) 40%, transparent 70%);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.13) 0%, rgba(52, 211, 153, 0.08) 42%, transparent 70%);
       transform: translate(-50%, -50%);
       mix-blend-mode: screen;
-      transition: opacity 0.3s ease;
     }
 
-    #trail {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    #cursor-ring,
-    #cursor-dot {
+    #cursor-outer,
+    #cursor-inner {
       position: fixed;
       top: 0;
       left: 0;
@@ -102,1111 +99,1132 @@
       transform: translate(-50%, -50%);
     }
 
-    #cursor-ring {
-      width: 34px;
-      height: 34px;
+    #cursor-outer {
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.75);
-      transition: width 0.35s var(--ease), height 0.35s var(--ease), border-color 0.35s var(--ease), background-color 0.35s var(--ease);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      transition: width 0.35s var(--ease), height 0.35s var(--ease), background-color 0.35s var(--ease);
     }
 
-    #cursor-ring.active {
-      width: 60px;
-      height: 60px;
-      background: rgba(255, 255, 255, 0.12);
-      border-color: #ffffff;
+    #cursor-outer.hover {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.15);
     }
 
-    #cursor-dot {
-      width: 7px;
-      height: 7px;
+    #cursor-inner {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       background: #ffffff;
     }
 
     @media (pointer: coarse) {
-      #glow, #trail, #cursor-ring, #cursor-dot {
+      #ambient-glow, #cursor-outer, #cursor-inner {
         display: none !important;
       }
     }
 
-    /* CONTAINERS */
-    .wrap {
-      max-width: var(--max);
+    /* LAYOUT CONTAINERS */
+    .container {
+      max-width: 1260px;
       margin: 0 auto;
       padding: 0 32px;
       position: relative;
       z-index: 3;
     }
 
-    .wrap-wide {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 40px;
-      position: relative;
-      z-index: 3;
-    }
-
-    /* HEADER */
-    header#header {
+    /* FLOATING PILL NAVBAR */
+    .nav-wrap {
       position: fixed;
-      top: 0;
+      top: 20px;
       left: 0;
       right: 0;
-      height: 64px;
-      z-index: 100;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      background: rgba(11, 11, 13, 0.55);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
-    }
-
-    header#header.on-light {
-      background: rgba(241, 239, 234, 0.72);
-      color: var(--light-text);
-      border-bottom-color: rgba(0, 0, 0, 0.08);
-    }
-
-    .nav-inner {
-      max-width: 1400px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 40px;
+      z-index: 120;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-link {
-      position: relative;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 6px 0;
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 0;
-      height: 2px;
-      background: var(--grad);
-      transition: width 0.35s var(--ease);
-    }
-
-    .nav-link:hover::after {
-      width: 100%;
-    }
-
-    /* HERO SECTION */
-    section.hero {
-      --ts: clamp(50px, 9.6vw, 154px);
-      position: relative;
-      min-height: 100vh;
-      padding: 112px 0 80px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .hero-title {
-      font-family: var(--anton);
-      font-size: var(--ts);
-      font-weight: 400;
-      line-height: 0.96;
-      letter-spacing: 0.015em;
-      text-transform: uppercase;
-      text-align: center;
-      white-space: nowrap;
-      user-select: none;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-title .w {
-      display: inline-block;
-      overflow: hidden;
-      vertical-align: bottom;
-      padding: 0 0.08em;
-    }
-
-    .hero-title .w span {
-      display: inline-block;
-      transform: translateY(110%);
-      animation: slideUpWord 0.95s var(--ease) forwards;
-    }
-
-    .hero-title .w:nth-child(2) span {
-      animation-delay: 0.1s;
-    }
-
-    .hero-title .w:nth-child(3) span {
-      animation-delay: 0.2s;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    @keyframes slideUpWord {
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    .hero-stage {
-      position: relative;
-      max-width: 1320px;
-      width: 100%;
-      margin: -2.2vw auto 0;
-      padding: 0 40px;
-      display: grid;
-      grid-template-columns: 1fr minmax(260px, 370px) 1fr;
-      align-items: center;
-      gap: 32px;
-      z-index: 3;
-    }
-
-    .hero-left {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .hero-left strong {
-      color: var(--text);
-      font-size: 16px;
-      letter-spacing: 0.12em;
-    }
-
-    .hero-left .dot-sep {
-      color: var(--accent-lav);
-    }
-
-    /* CENTERPIECE PORTRAIT / AVATAR CARD */
-    .character-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 9 / 12.2;
-      display: flex;
-      align-items: center;
       justify-content: center;
-      perspective: 900px;
-      -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 99%);
-      mask-image: linear-gradient(to bottom, #000 74%, transparent 99%);
-    }
-
-    .character-tilt {
-      width: 100%;
-      height: 100%;
-      border-radius: 32px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease-out;
-      filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.65));
-    }
-
-    .portrait-art {
-      width: 100%;
-      height: 100%;
-      border-radius: 28px;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(224, 95, 208, 0.35), transparent 58%),
-        radial-gradient(circle at 25% 75%, rgba(123, 92, 255, 0.4), transparent 55%),
-        radial-gradient(circle at 80% 70%, rgba(255, 138, 61, 0.28), transparent 50%),
-        linear-gradient(180deg, #1b1926 0%, #0f0f14 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .portrait-halo {
-      position: absolute;
-      width: 230px;
-      height: 230px;
-      border-radius: 50%;
-      background: var(--grad);
-      filter: blur(42px);
-      opacity: 0.55;
-      top: 14%;
-      animation: pulseHalo 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseHalo {
-      from { transform: scale(0.92) rotate(0deg); }
-      to { transform: scale(1.08) rotate(15deg); }
-    }
-
-    .portrait-svg {
-      position: relative;
-      z-index: 2;
-      width: 82%;
-      height: auto;
-    }
-
-    .portrait-badge {
-      position: absolute;
-      bottom: 16%;
-      z-index: 3;
-      padding: 8px 18px;
-      border-radius: 100px;
-      background: rgba(11, 11, 13, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      backdrop-filter: blur(10px);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    .hero-right {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .pill-gradient {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 18px 36px;
-      border-radius: 100px;
-      background: var(--grad);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      box-shadow: 0 8px 34px rgba(224, 95, 208, 0.35);
-      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
-    }
-
-    .pill-gradient:hover {
-      transform: scale(1.06);
-      box-shadow: 0 10px 44px rgba(224, 95, 208, 0.58);
-    }
-
-    /* MARQUEE SECTION */
-    section.customers {
-      padding: 40px 0 90px;
-      overflow: hidden;
-      position: relative;
-      z-index: 3;
-    }
-
-    .logo-marquee {
-      display: flex;
-      overflow: hidden;
-      user-select: none;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 20px 0;
-      margin-bottom: 36px;
-      background: rgba(255, 255, 255, 0.015);
-    }
-
-    .logo-track {
-      display: flex;
-      align-items: center;
-      gap: 38px;
-      white-space: nowrap;
-      animation: scrollText 30s linear infinite;
-      font-family: var(--anton);
-      font-size: clamp(26px, 3.2vw, 42px);
-      text-transform: uppercase;
-      color: var(--faint);
-      letter-spacing: 0.04em;
-    }
-
-    .logo-track span.star {
-      color: var(--accent-lav);
-      font-size: 0.7em;
-    }
-
-    @keyframes scrollText {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    .media-marquee {
-      display: flex;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .media-track {
-      display: flex;
-      gap: 18px;
-      animation: scrollMedia 44s linear infinite;
-    }
-
-    .media-marquee.reverse .media-track {
-      animation: scrollMediaRev 50s linear infinite;
-    }
-
-    @keyframes scrollMedia {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    @keyframes scrollMediaRev {
-      from { transform: translateX(-50%); }
-      to { transform: translateX(0); }
-    }
-
-    .m-tile {
-      width: 280px;
-      height: 180px;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      flex-shrink: 0;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .m-tile::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--tile-bg, radial-gradient(circle at 80% 20%, rgba(123, 92, 255, 0.28), transparent 65%));
+      padding: 0 20px;
       pointer-events: none;
     }
 
-    .m-tag {
-      position: relative;
-      z-index: 1;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-lav);
-    }
-
-    .m-title {
-      position: relative;
-      z-index: 1;
-      font-family: var(--anton);
-      font-size: 26px;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    /* GIANT TITLES */
-    .giant-title {
-      font-family: var(--anton);
-      font-size: clamp(60px, 12vw, 190px);
-      font-weight: 400;
-      line-height: 0.94;
-      letter-spacing: 0.01em;
-      text-transform: uppercase;
-      margin-bottom: 56px;
-    }
-
-    .mid-title {
-      font-family: var(--anton);
-      font-size: clamp(34px, 6vw, 72px);
-      font-weight: 400;
-      line-height: 1;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      margin-bottom: 44px;
-    }
-
-    /* LIGHT SECTIONS (SERVICES & CONTACT) */
-    section.light {
-      background: var(--light-bg);
-      color: var(--light-text);
-      position: relative;
-      z-index: 3;
-    }
-
-    section.services {
-      padding: 110px 0 120px;
-    }
-
-    .service-list {
-      max-width: 1000px;
-      margin: 0 auto;
-      border-top: 2px solid rgba(0, 0, 0, 0.85);
-    }
-
-    .service-row {
-      display: grid;
-      grid-template-columns: 150px 1fr;
-      align-items: baseline;
-      gap: 24px;
-      padding: 34px 0;
-      border-bottom: 2px solid rgba(0, 0, 0, 0.85);
-      transition: transform 0.35s var(--ease);
-    }
-
-    .service-row:hover {
-      transform: translateX(10px);
-    }
-
-    .s-num {
-      font-family: var(--anton);
-      font-size: clamp(44px, 6vw, 76px);
-      line-height: 1;
-      color: #111111;
-      text-shadow: 3px 3px 0 var(--light-bg), 5px 5px 0 #111111;
-    }
-
-    .s-body h3 {
-      font-family: var(--anton);
-      font-size: clamp(26px, 3.4vw, 42px);
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      margin-bottom: 10px;
-    }
-
-    .s-body p {
-      color: #444444;
-      font-size: 16px;
-      max-width: 68ch;
-    }
-
-    /* STICKY STACKING PROJECTS SECTION */
-    section.projects {
-      padding: 120px 0 80px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .project-stack {
-      max-width: 1150px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 44px;
-    }
-
-    .p-card {
-      position: sticky;
-      top: 84px;
-      background: #101013;
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 34px;
-      box-shadow: 0 -18px 50px rgba(0, 0, 0, 0.55);
-      transition: border-color 0.35s var(--ease);
-    }
-
-    .p-card:nth-child(2) { top: 96px; }
-    .p-card:nth-child(3) { top: 108px; }
-
-    .p-card:hover {
-      border-color: rgba(255, 255, 255, 0.36);
-    }
-
-    .p-head {
+    .nav-pill {
+      pointer-events: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
+      gap: 32px;
+      padding: 10px 14px 10px 22px;
+      border-radius: 100px;
+      background: rgba(17, 22, 29, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--line);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
     }
 
-    .p-title-group {
+    .nav-pill.on-cream {
+      background: rgba(243, 239, 230, 0.88);
+      color: var(--cream-text);
+      border-color: rgba(18, 21, 26, 0.14);
+      box-shadow: 0 12px 32px rgba(18, 21, 26, 0.08);
+    }
+
+    .nav-brand {
       display: flex;
-      align-items: baseline;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    .p-num {
-      font-family: var(--anton);
-      font-size: clamp(30px, 4vw, 52px);
-      line-height: 1;
-      background: var(--grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .p-name {
-      font-family: var(--anton);
-      font-size: clamp(26px, 3.2vw, 42px);
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    .p-tag {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-lav);
-    }
-
-    .pill-live {
-      display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 12px 24px;
-      border-radius: 100px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease);
-    }
-
-    .pill-live:hover {
-      background: #ffffff;
-      color: #0b0b0d;
-      border-color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    .p-media {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 18px;
-    }
-
-    .pm {
-      aspect-ratio: 16 / 9.2;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      padding: 28px;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-    }
-
-    .pm-art {
-      position: absolute;
-      inset: 0;
-      transition: transform 0.6s var(--ease);
-    }
-
-    .p-card:hover .pm-art {
-      transform: scale(1.04);
-    }
-
-    .pm-caption {
-      position: relative;
-      z-index: 2;
-      margin-top: auto;
-      background: rgba(11, 11, 13, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 14px 18px;
-      border-radius: 12px;
-    }
-
-    .pm-caption h4 {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .pm-caption p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* SELECTED WORKS / STUDENT WORKS GRID */
-    section.students {
-      padding: 100px 0 90px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .section-sub {
+      font-family: var(--mono);
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-top: -36px;
-      margin-bottom: 48px;
+      letter-spacing: 0.06em;
     }
 
-    .student-grid {
-      max-width: 1150px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-mint);
+      box-shadow: 0 0 12px var(--accent-mint);
+      animation: blink 2.2s infinite ease-in-out;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
       gap: 24px;
     }
 
-    .s-card {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 22px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
-    }
-
-    .s-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.42);
-    }
-
-    .s-card .thumb {
-      position: absolute;
-      inset: 0;
-      filter: grayscale(0.25) brightness(0.85);
-      transition: transform 0.6s var(--ease), filter 0.45s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .s-card:hover .thumb {
-      transform: scale(1.05);
-      filter: none;
-    }
-
-    .s-card .veil {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(11, 11, 13, 0.92) 0%, rgba(11, 11, 13, 0.2) 60%, transparent 100%);
-    }
-
-    .s-card .meta {
-      position: absolute;
-      left: 26px;
-      right: 26px;
-      bottom: 24px;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .s-card .meta h3 {
-      font-family: var(--anton);
-      font-size: clamp(22px, 2.5vw, 32px);
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-
-    .s-card .meta span {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-lav);
-    }
-
-    /* EXPERIENCE & EDUCATION 2x2 GRID */
-    section.experience {
-      padding: 60px 0 130px;
-      position: relative;
-      z-index: 3;
-    }
-
-    .exp-wrap {
-      max-width: 1150px;
-      margin: 0 auto;
-    }
-
-    .exp-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
-    }
-
-    .exp-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 36px;
-      transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
-    }
-
-    .exp-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.4);
-    }
-
-    .exp-card .per {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-lav);
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .exp-card h3 {
-      font-family: var(--anton);
-      font-size: 30px;
-      font-weight: 400;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .exp-card .role {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 14px;
-    }
-
-    .exp-card p {
-      font-size: 15px;
-      color: var(--muted);
-      line-height: 1.65;
-    }
-
-    .edu-item + .edu-item {
-      margin-top: 22px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .tags span {
-      padding: 9px 16px;
-      border-radius: 100px;
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.03);
+    .nav-links a {
       font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      transition: border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .tags span:hover {
-      border-color: var(--accent-lav);
-      background: rgba(201, 164, 255, 0.1);
-    }
-
-    /* CONTACT SECTION (LIGHT) */
-    section.contact {
-      padding: 120px 0 130px;
-    }
-
-    .contact-row {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .contact-mail {
-      font-family: var(--anton);
-      font-size: clamp(26px, 4.2vw, 56px);
-      text-transform: uppercase;
-      letter-spacing: 0.01em;
-      border-bottom: 3px solid #111111;
-      padding-bottom: 4px;
-      transition: color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .contact-mail:hover {
-      color: #7b5cff;
-      border-color: #7b5cff;
-    }
-
-    .contact-actions {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .pill-outline-dark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 16px 32px;
-      border-radius: 100px;
-      border: 2px solid #111111;
-      color: #111111;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease);
-    }
-
-    .pill-outline-dark:hover {
-      background: #111111;
-      color: var(--light-bg);
-      transform: translateY(-2px);
-    }
-
-    /* FOOTER */
-    footer {
-      padding-top: 90px;
-      background: var(--bg);
-      position: relative;
-      z-index: 3;
-      overflow: hidden;
-    }
-
-    .footer-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 40px;
-      flex-wrap: wrap;
-      margin-bottom: 70px;
-    }
-
-    .footer-stroke-name {
-      font-family: var(--anton);
-      font-size: clamp(44px, 7vw, 100px);
-      line-height: 0.95;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      color: transparent;
-      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.85);
-      user-select: none;
-    }
-
-    .footer-cols {
-      display: flex;
-      gap: 64px;
-      flex-wrap: wrap;
-    }
-
-    .f-col h4 {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 16px;
-    }
-
-    .f-col ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .f-col a, .f-col span {
-      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       color: var(--muted);
       transition: color 0.2s ease;
     }
 
-    .f-col a:hover {
-      color: #ffffff;
+    .nav-pill.on-cream .nav-links a {
+      color: var(--cream-muted);
     }
 
-    /* GEOMETRIC SHAPE STRIP */
-    .footer-shapes {
+    .nav-links a:hover,
+    .nav-pill.on-cream .nav-links a:hover {
+      color: var(--accent-mint);
+    }
+
+    .nav-cta {
+      padding: 8px 18px;
+      border-radius: 100px;
+      background: var(--grad);
+      color: #071015;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: transform 0.25s var(--ease);
+    }
+
+    .nav-cta:hover {
+      transform: scale(1.05);
+    }
+
+    /* HERO SECTION — ASYMMETRIC EDITORIAL SPLIT */
+    section.hero {
+      min-height: 100vh;
+      padding: 136px 0 80px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
       display: grid;
-      grid-template-columns: repeat(8, 1fr);
-      gap: 14px;
-      padding: 0 20px;
-      margin-bottom: 44px;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 56px;
+      align-items: center;
     }
 
-    .shape {
-      aspect-ratio: 1 / 1;
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 100px;
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      color: var(--accent-mint);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      margin-bottom: 26px;
+    }
+
+    .hero-h1 {
+      font-family: var(--display);
+      font-size: clamp(44px, 6.6vw, 94px);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-h1 .serif-accent {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.12em;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      padding-right: 8px;
+    }
+
+    .hero-lead {
+      font-size: clamp(17px, 1.35vw, 20px);
+      color: var(--muted);
+      max-width: 54ch;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .hero-lead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-grad {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 32px;
+      border-radius: 100px;
+      background: var(--grad);
+      color: #071015;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 10px 36px rgba(52, 211, 153, 0.25);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .btn-grad:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 44px rgba(56, 189, 248, 0.38);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 28px;
+      border-radius: 100px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .btn-ghost:hover {
+      background: #ffffff;
+      color: #090c10;
+      border-color: #ffffff;
+      transform: translateY(-3px);
+    }
+
+    /* HERO RIGHT: 3D BENTO STAGE WITH FLOATING CHIPS */
+    .bento-stage {
+      position: relative;
+      perspective: 1000px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bento-card {
       width: 100%;
-      transition: transform 0.45s var(--ease);
+      max-width: 430px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(56, 189, 248, 0.25), transparent 55%),
+        radial-gradient(circle at 18% 82%, rgba(52, 211, 153, 0.22), transparent 55%),
+        linear-gradient(165deg, #161e29 0%, #0d1218 100%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 32px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+      position: relative;
+      transition: transform 0.2s ease-out;
     }
 
-    .shape:hover {
-      transform: scale(0.92) rotate(6deg);
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    .sh-1 { background: #9d7bff; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
-    .sh-2 { background: #a8e05f; border-radius: 50%; }
-    .sh-3 { background: #f1efea; border-radius: 0 0 100px 100px; }
-    .sh-4 { background: #7b5cff; border-radius: 50%; }
-    .sh-5 { background: #ff8a3d; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-    .sh-6 { background: #e05fd0; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
-    .sh-7 { background: #a8e05f; clip-path: polygon(50% 0%, 100% 100%, 0% 100%); }
-    .sh-8 { background: #f1efea; border-radius: 50%; }
+    .bento-monogram {
+      height: 220px;
+      border-radius: 20px;
+      background: rgba(9, 12, 16, 0.55);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
 
-    .footer-bottom {
+    .monogram-letters {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 96px;
+      line-height: 1;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      user-select: none;
+    }
+
+    .monogram-sub {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bento-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+    }
+
+    .stat-num {
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .float-chip {
+      position: absolute;
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: rgba(17, 22, 29, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .chip-1 {
+      top: -16px;
+      right: -12px;
+      color: var(--accent-amber);
+    }
+
+    .chip-2 {
+      bottom: 24px;
+      left: -24px;
+      color: var(--accent-cyan);
+    }
+
+    /* CROSSED DUAL RIBBON TICKER */
+    .ribbon-section {
+      padding: 36px 0 70px;
+      overflow: hidden;
+      position: relative;
+      z-index: 3;
+    }
+
+    .ribbon {
+      display: flex;
+      overflow: hidden;
+      padding: 16px 0;
+      user-select: none;
+    }
+
+    .ribbon-dark {
+      background: var(--bg-elev);
       border-top: 1px solid var(--line);
-      padding: 24px 0 32px;
+      border-bottom: 1px solid var(--line);
+      transform: rotate(-1.1deg) scale(1.03);
+    }
+
+    .ribbon-accent {
+      background: var(--grad);
+      color: #071015;
+      transform: rotate(1.1deg) scale(1.03);
+      margin-top: -12px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .ribbon-track {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      white-space: nowrap;
+      animation: ticker 28s linear infinite;
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .ribbon-accent .ribbon-track {
+      animation-direction: reverse;
+      animation-duration: 32s;
+    }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTION HEADERS */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-mint);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .cream-sec .sec-kicker {
+      color: #0d9488;
+    }
+
+    .sec-title {
+      font-family: var(--display);
+      font-size: clamp(36px, 5.5vw, 72px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .sec-title em {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-style: italic;
+      font-size: 1.1em;
+    }
+
+    .sec-desc {
+      max-width: 42ch;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .cream-sec .sec-desc {
+      color: var(--cream-muted);
+    }
+
+    /* CREAM SECTION: YAKLAŞIM & UZMANLIK BENTO MATRIX */
+    section.cream-sec {
+      background: var(--cream-bg);
+      color: var(--cream-text);
+      padding: 110px 0 120px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .expertise-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+
+    .ex-card {
+      grid-column: span 4;
+      background: #ffffff;
+      border: 1px solid rgba(18, 21, 26, 0.1);
+      border-radius: 24px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s ease;
+    }
+
+    .ex-card.wide {
+      grid-column: span 6;
+    }
+
+    .ex-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(18, 21, 26, 0.08);
+      border-color: #12151a;
+    }
+
+    .ex-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ex-index {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 38px;
+      line-height: 1;
+      color: #0d9488;
+    }
+
+    .ex-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 100px;
+      background: var(--cream-card);
+      color: var(--cream-text);
+    }
+
+    .ex-card h3 {
+      font-family: var(--display);
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .ex-card p {
+      font-size: 15px;
+      color: var(--cream-muted);
+      line-height: 1.6;
+    }
+
+    .ex-deliverables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(18, 21, 26, 0.14);
+    }
+
+    .ex-deliverables span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* CASE STUDIES / PROJELER — ALTERNATING EDITORIAL SHOWCASE */
+    section.case-studies {
+      padding: 120px 0 100px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .cases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .case-card {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 32px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 36px;
+      align-items: center;
+      transition: border-color 0.35s ease, transform 0.35s var(--ease);
+    }
+
+    .case-card:nth-child(even) {
+      grid-template-columns: 1.25fr 1.05fr;
+    }
+
+    .case-card:nth-child(even) .case-info {
+      order: 2;
+    }
+
+    .case-card:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-4px);
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-cyan);
+      margin-bottom: 14px;
+    }
+
+    .case-info h3 {
+      font-family: var(--display);
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .case-info p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+    }
+
+    .case-metrics {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 28px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line);
+    }
+
+    .cm-item strong {
+      display: block;
+      font-family: var(--display);
+      font-size: 22px;
+      color: var(--accent-mint);
+    }
+
+    .cm-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* INTERACTIVE MINI DASHBOARD VISUAL INSIDE CASE CARD */
+    .case-visual {
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.2), transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(52, 211, 153, 0.18), transparent 60%),
+        #0d1117;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .mock-window {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--faint);
+    }
+
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-block;
+    }
+
+    .mock-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: auto 0;
+    }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 10px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 100px;
+      background: var(--grad);
+    }
+
+    .mock-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* DUAL-TRACK TIMELINE (EXPERIENCE & EDUCATION) + SKILLS */
+    section.career {
+      padding: 80px 0 120px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .career-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .track-col h3 {
+      font-family: var(--mono);
       font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .track-col h3::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .t-card {
+      position: relative;
+      padding: 28px;
+      border-radius: 22px;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      margin-bottom: 20px;
+      transition: transform 0.3s var(--ease), border-color 0.3s ease;
+    }
+
+    .t-card:hover {
+      transform: translateX(6px);
+      border-color: var(--accent-mint);
+    }
+
+    .t-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .t-period {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-mint);
+      background: rgba(52, 211, 153, 0.1);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .t-org {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .t-card h4 {
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .t-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    /* SKILLS & LANGUAGES BENTO BAR */
+    .skills-bento {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    .sb-box {
+      padding: 32px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+    }
+
+    .sb-box h4 {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 18px;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill-chips span {
+      padding: 10px 18px;
+      border-radius: 100px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+
+    .skill-chips span:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .lang-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .lang-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .lang-lvl {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-amber);
+    }
+
+    /* CONTACT & FOOTER */
+    section.contact-cta {
+      background: var(--cream-bg);
+      color: var(--cream-text);
+      padding: 110px 0;
+      position: relative;
+      z-index: 3;
+    }
+
+    .cta-panel {
+      background: #12151a;
+      color: var(--text);
+      border-radius: 36px;
+      padding: 64px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-panel::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      right: -120px;
+      top: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(52, 211, 153, 0.24), rgba(56, 189, 248, 0.12) 50%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-headline {
+      font-family: var(--display);
+      font-size: clamp(32px, 5vw, 64px);
+      font-weight: 800;
+      line-height: 1.04;
+      max-width: 18ch;
+    }
+
+    .cta-headline em {
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      background: var(--grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .cta-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .mail-big {
+      font-family: var(--mono);
+      font-size: clamp(18px, 2.4vw, 28px);
+      font-weight: 600;
+      color: var(--accent-mint);
+      word-break: break-all;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      padding: 64px 0 40px;
+      background: var(--bg);
+      position: relative;
+      z-index: 3;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-mint);
+    }
+
+    .watermark {
+      font-family: var(--display);
+      font-size: clamp(36px, 8.2vw, 128px);
+      font-weight: 800;
+      line-height: 0.9;
+      text-align: center;
+      letter-spacing: -0.03em;
+      color: rgba(255, 255, 255, 0.06);
+      user-select: none;
+      margin-bottom: 24px;
+    }
+
+    .footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 12px;
       color: var(--faint);
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    /* SLIDE-UP PROJECT DETAIL OVERLAY */
-    .detail {
+    /* SLIDE-OVER CASE STUDY DRAWER (SAĞDAN AÇILAN PANEL) */
+    .drawer-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 500;
-      background: var(--bg);
-      overflow-y: auto;
-      transform: translateY(100%);
-      transition: transform 0.7s var(--ease);
+      background: rgba(5, 7, 10, 0.72);
+      backdrop-filter: blur(8px);
+      z-index: 400;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
     }
 
-    .detail.open {
-      transform: translateY(0);
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    .detail-top {
-      position: sticky;
+    .drawer {
+      position: fixed;
       top: 0;
-      z-index: 10;
-      height: 68px;
-      padding: 0 40px;
+      right: 0;
+      bottom: 0;
+      width: min(680px, 100vw);
+      background: var(--bg-elev);
+      border-left: 1px solid var(--line-strong);
+      z-index: 410;
+      padding: 40px;
+      overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform 0.55s var(--ease);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      background: rgba(11, 11, 13, 0.78);
-      backdrop-filter: blur(14px);
+      align-items: center;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--line);
+      margin-bottom: 32px;
     }
 
-    .detail-brand {
-      font-family: var(--anton);
-      font-size: 20px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
+    .drawer-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-mint);
     }
 
-    .detail-close {
-      padding: 10px 22px;
+    .drawer-close {
+      padding: 8px 18px;
       border-radius: 100px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .detail-close:hover {
+    .drawer-close:hover {
       background: #ffffff;
-      color: #0b0b0d;
+      color: #090c10;
     }
 
-    .detail-hero {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 72px 32px 40px;
+    .drawer h2 {
+      font-family: var(--display);
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.1;
+      margin-bottom: 16px;
     }
 
-    .detail-hero .g {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-lav);
-      margin-bottom: 14px;
-      display: block;
-    }
-
-    .detail-hero h2 {
-      font-family: var(--anton);
-      font-size: clamp(44px, 8vw, 112px);
-      line-height: 0.96;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
-
-    .detail-hero p {
-      font-size: 18px;
+    .drawer-lead {
       color: var(--muted);
-      max-width: 70ch;
-      line-height: 1.65;
+      font-size: 16px;
+      margin-bottom: 28px;
     }
 
-    .detail-gallery {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 20px 32px 60px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .detail-gallery figure {
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      aspect-ratio: 4 / 3;
-      padding: 24px;
+    .drawer-steps {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
-      position: relative;
-      overflow: hidden;
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
-    .detail-gallery figcaption {
-      position: relative;
-      z-index: 2;
+    .d-step {
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+    }
+
+    .d-step strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: var(--accent-cyan);
+    }
+
+    .d-step p {
       font-size: 14px;
-      font-weight: 600;
-    }
-
-    .detail-nav {
-      max-width: 1150px;
-      margin: 0 auto;
-      padding: 28px 32px 80px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      color: var(--muted);
     }
 
     /* SCROLL REVEAL */
     .reveal {
       opacity: 0;
-      transform: translateY(38px);
-      transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+      transform: translateY(30px);
+      transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
     }
 
     .reveal.in {
@@ -1214,548 +1232,608 @@
       transform: none;
     }
 
-    /* RESPONSIVE BREAKPOINTS */
-    @media (max-width: 960px) {
-      .hero-stage {
+    /* RESPONSIVE */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .case-card,
+      .case-card:nth-child(even),
+      .career-grid,
+      .skills-bento {
         grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-        margin-top: 12px;
       }
-      .character-wrap {
-        max-width: 320px;
-        order: -1;
+      .case-card:nth-child(even) .case-info {
+        order: 0;
       }
-      .hero-right {
-        justify-content: center;
-      }
-      .detail-gallery {
-        grid-template-columns: repeat(2, 1fr);
+      .ex-card,
+      .ex-card.wide {
+        grid-column: span 6;
       }
     }
 
-    @media (max-width: 760px) {
-      .student-grid,
-      .exp-grid {
-        grid-template-columns: 1fr;
-      }
-      .service-row {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-      .p-media {
-        grid-template-columns: 1fr;
-      }
-      .footer-shapes {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    @media (max-width: 640px) {
-      .wrap, .wrap-wide, .nav-inner {
+    @media (max-width: 680px) {
+      .container {
         padding: 0 20px;
       }
-      .nav-link {
-        font-size: 11px;
+      .nav-links {
+        display: none;
       }
-      .hero-title {
-        white-space: normal;
+      .ex-card,
+      .ex-card.wide {
+        grid-column: span 12;
       }
-      .detail-gallery {
-        grid-template-columns: 1fr;
+      .cta-panel {
+        padding: 36px 24px;
+      }
+      .float-chip {
+        display: none;
       }
     }
 
-    /* PRINT / PDF CV OUTPUT */
     @media print {
-      #glow, #trail, #cursor-ring, #cursor-dot, header#header, .customers, .footer-shapes, .detail {
+      #ambient-glow, #cursor-outer, #cursor-inner, .nav-wrap, .ribbon-section, .drawer, .drawer-backdrop {
         display: none !important;
       }
-      body, html, section.light, footer {
+      body, html, section.cream-sec, section.contact-cta, footer {
         background: #ffffff !important;
         color: #000000 !important;
-      }
-      .p-card {
-        position: static !important;
-        box-shadow: none !important;
-        border: 1px solid #cccccc !important;
-        margin-bottom: 16px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Cursor & Interactive Background Layer -->
-  <div id="glow" aria-hidden="true"></div>
-  <canvas id="trail" aria-hidden="true"></canvas>
-  <div id="cursor-ring" aria-hidden="true"></div>
-  <div id="cursor-dot" aria-hidden="true"></div>
+  <!-- Ambient Spotlight & Custom Cursor -->
+  <div id="ambient-glow" aria-hidden="true"></div>
+  <div id="cursor-outer" aria-hidden="true"></div>
+  <div id="cursor-inner" aria-hidden="true"></div>
 
-  <!-- Fixed Top Navigation -->
-  <header id="header">
-    <nav class="nav-inner">
-      <a class="nav-link" href="#about" data-ch="1">HAKKIMDA</a>
-      <a class="nav-link" href="#customers" data-ch="1">ODAĞIM</a>
-      <a class="nav-link" href="#projects" data-ch="1">PROJELER</a>
-      <a class="nav-link" href="#contact" data-ch="1">İLETİŞİM</a>
-    </nav>
-  </header>
+  <!-- Floating Glass Pill Navigation -->
+  <div class="nav-wrap">
+    <header class="nav-pill" id="navPill">
+      <a href="#hero" class="nav-brand" data-hover="1">
+        <span class="live-dot"></span>
+        <span>BŞ · İSTANBUL</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#uzmanlik" data-hover="1">Yaklaşım</a>
+        <a href="#vaka-analizleri" data-hover="1">Vaka Analizleri</a>
+        <a href="#kariyer" data-hover="1">Kariyer &amp; Eğitim</a>
+        <a href="#iletisim" data-hover="1">İletişim</a>
+      </nav>
+      <a href="#iletisim" class="nav-cta" data-hover="1">İletişime Geç ↗</a>
+    </header>
+  </div>
 
-  <!-- HERO -->
+  <!-- HERO: ASYMMETRIC EDITORIAL SPLIT -->
   <section id="hero" class="hero">
-    <h1 class="hero-title">
-      <span class="w"><span>SELAM,</span></span>
-      <span class="w"><span>BEN</span></span>
-      <span class="w"><span>BEYZANUR</span></span>
-    </h1>
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow-pill">
+            <span>●</span>
+            <span>YENİ PROJE &amp; KARİYER FIRSATLARINA AÇIK</span>
+          </div>
 
-    <div class="hero-stage">
-      <!-- DÜZENLE: Sol Üst Unvan ve Uzmanlık Alanları -->
-      <div class="hero-left">
-        <strong>PROJE &amp; SÜREÇ YÖNETİCİSİ</strong>
-        <span>STRATEJİK PLANLAMA <span class="dot-sep">·</span> DİJİTAL DÖNÜŞÜM</span>
-        <span>VERİ ANALİTİĞİ <span class="dot-sep">·</span> ÜRÜN &amp; OPERASYON</span>
-      </div>
+          <!-- DÜZENLE: Ana Başlık -->
+          <h1 class="hero-h1">
+            Karmaşık Süreçleri <span class="serif-accent">Ölçülebilir</span> Sonuçlara Dönüştürüyorum.
+          </h1>
 
-      <!-- Merkez 3D Tilt Karakter / Portre Kartı -->
-      <!-- Not: Kendi fotoğrafınızı koymak isterseniz .portrait-art içerisine <img src="profil.png" style="width:100%;height:100%;object-fit:cover;" /> ekleyebilirsiniz -->
-      <div class="character-wrap">
-        <div class="character-tilt" id="tiltCard">
-          <div class="portrait-art">
-            <div class="portrait-halo"></div>
-            <svg class="portrait-svg" viewBox="0 0 360 440" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Beyzanur Şengezer Portre İllüstrasyonu">
-              <defs>
-                <linearGradient id="gMain" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#7b5cff" />
-                  <stop offset="50%" stop-color="#e05fd0" />
-                  <stop offset="100%" stop-color="#ff8a3d" />
-                </linearGradient>
-                <linearGradient id="gSuit" x1="50%" y1="0%" x2="50%" y2="100%">
-                  <stop offset="0%" stop-color="#252336" />
-                  <stop offset="100%" stop-color="#100f18" />
-                </linearGradient>
-              </defs>
-              <!-- Arka Geometrik Çerçeve -->
-              <circle cx="180" cy="185" r="115" stroke="url(#gMain)" stroke-width="2" stroke-dasharray="6 6" opacity="0.55" />
-              <!-- Saç Arka Plan -->
-              <path d="M98 180C98 106 132 68 180 68C228 68 262 106 262 180C262 242 248 288 232 312H128C112 288 98 242 98 180Z" fill="#171522" />
-              <!-- Omuzlar & Ceket -->
-              <path d="M56 420C62 340 112 310 180 310C248 310 298 340 304 420H56Z" fill="url(#gSuit)" stroke="rgba(255,255,255,0.15)" stroke-width="2" />
-              <!-- Yaka Vurgusu -->
-              <path d="M148 312L180 368L212 312" stroke="url(#gMain)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-              <!-- Boyun & Yüz -->
-              <rect x="162" y="256" width="36" height="64" rx="18" fill="#f2d2c4" />
-              <path d="M126 176C126 136 148 108 180 108C212 108 234 136 234 176C234 222 210 264 180 264C150 264 126 222 126 176Z" fill="#f7ddd0" />
-              <!-- Ön Saç Kesimi -->
-              <path d="M122 174C124 130 154 114 184 116C208 118 228 138 236 172C236 122 214 86 180 86C144 86 122 122 122 174Z" fill="#211d30" />
-              <!-- Gözlük / Modern Minimal Yüz Detayı -->
-              <rect x="138" y="166" width="34" height="24" rx="10" stroke="#7b5cff" stroke-width="3" fill="rgba(123,92,255,0.08)" />
-              <rect x="188" y="166" width="34" height="24" rx="10" stroke="#e05fd0" stroke-width="3" fill="rgba(224,95,208,0.08)" />
-              <line x1="172" y1="177" x2="188" y2="177" stroke="#c9a4ff" stroke-width="3" />
-              <!-- Tebessüm -->
-              <path d="M167 224C173 230 187 230 193 224" stroke="#c48b78" stroke-width="3" stroke-linecap="round" />
-            </svg>
-            <div class="portrait-badge">BEYZANUR ŞENGEZER</div>
+          <!-- DÜZENLE: Kısa Tanıtım -->
+          <p class="hero-lead">
+            Merhaba, ben <strong>Beyzanur Şengezer</strong>. Stratejik planlama, dijital süreç tasarımı ve veri odaklı proje yönetimi kesişiminde; ekiplerin daha hızlı ve berrak karar almasını sağlayan sistemler kurguluyorum.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#vaka-analizleri" class="btn-grad" data-hover="1">
+              <span>ÇALIŞMALARI İNCELE</span>
+              <span>↓</span>
+            </a>
+            <button class="btn-ghost" onclick="window.print()" data-hover="1" type="button">
+              <span>PDF ÖZGEÇMİŞ</span>
+              <span>⤓</span>
+            </button>
           </div>
         </div>
-      </div>
 
-      <div class="hero-right">
-        <a href="#contact" class="pill-gradient" data-ch="1">
-          <span>BANA ULAŞ</span>
-          <span>→</span>
-        </a>
-      </div>
-    </div>
-  </section>
+        <!-- 3D Interactive Bento Profile Stage -->
+        <div class="bento-stage">
+          <div class="bento-card" id="bentoTilt">
+            <span class="float-chip chip-1">★ 3.45 / 4.00 Onur Derecesi</span>
+            <span class="float-chip chip-2">✦ Süreç &amp; Veri Analitiği</span>
 
-  <!-- MARQUEE: ODAK ALANLARI & ÇALIŞMA BAŞLIKLARI -->
-  <section id="customers" class="customers">
-    <div class="logo-marquee">
-      <div class="logo-track">
-        <span>PROJE YÖNETİMİ</span><span class="star">✦</span>
-        <span>SÜREÇ OPTİMİZASYONU</span><span class="star">✦</span>
-        <span>VERİ ANALİTİĞİ</span><span class="star">✦</span>
-        <span>DİJİTAL DÖNÜŞÜM</span><span class="star">✦</span>
-        <span>STRATEJİK PLANLAMA</span><span class="star">✦</span>
-        <span>ÜRÜN KOORDİNASYONU</span><span class="star">✦</span>
-        <span>KULLANICI ARAŞTIRMASI</span><span class="star">✦</span>
-        <span>PROJE YÖNETİMİ</span><span class="star">✦</span>
-        <span>SÜREÇ OPTİMİZASYONU</span><span class="star">✦</span>
-        <span>VERİ ANALİTİĞİ</span><span class="star">✦</span>
-        <span>DİJİTAL DÖNÜŞÜM</span><span class="star">✦</span>
-        <span>STRATEJİK PLANLAMA</span><span class="star">✦</span>
-        <span>ÜRÜN KOORDİNASYONU</span><span class="star">✦</span>
-        <span>KULLANICI ARAŞTIRMASI</span><span class="star">✦</span>
-      </div>
-    </div>
+            <div class="bento-top">
+              <span>PROFİL KARTI // 2026</span>
+              <span>TR · EN (C1)</span>
+            </div>
 
-    <!-- İki Satırlı Zıt Yönlü Görsel Marquee -->
-    <div class="media-marquee">
-      <div class="media-track">
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(123,92,255,0.32), transparent 65%);">
-          <span class="m-tag">01 · STRATEJİ</span>
-          <div class="m-title">Kurumsal Süreç Mimarisi</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(224,95,208,0.32), transparent 65%);">
-          <span class="m-tag">02 · ANALİTİK</span>
-          <div class="m-title">KPI &amp; Performans Panelleri</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(255,138,61,0.32), transparent 65%);">
-          <span class="m-tag">03 · OPERASYON</span>
-          <div class="m-title">Çevik (Agile) İş Akışları</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(168,224,95,0.28), transparent 65%);">
-          <span class="m-tag">04 · ARAŞTIRMA</span>
-          <div class="m-title">Pazar &amp; Kullanıcı İçgörüsü</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(201,164,255,0.32), transparent 65%);">
-          <span class="m-tag">05 · DİJİTAL</span>
-          <div class="m-title">Otomasyon &amp; Raporlama</div>
-        </div>
-        <!-- Sonsuz döngü kopyası -->
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(123,92,255,0.32), transparent 65%);">
-          <span class="m-tag">01 · STRATEJİ</span>
-          <div class="m-title">Kurumsal Süreç Mimarisi</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(224,95,208,0.32), transparent 65%);">
-          <span class="m-tag">02 · ANALİTİK</span>
-          <div class="m-title">KPI &amp; Performans Panelleri</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(255,138,61,0.32), transparent 65%);">
-          <span class="m-tag">03 · OPERASYON</span>
-          <div class="m-title">Çevik (Agile) İş Akışları</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(168,224,95,0.28), transparent 65%);">
-          <span class="m-tag">04 · ARAŞTIRMA</span>
-          <div class="m-title">Pazar &amp; Kullanıcı İçgörüsü</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 80% 20%, rgba(201,164,255,0.32), transparent 65%);">
-          <span class="m-tag">05 · DİJİTAL</span>
-          <div class="m-title">Otomasyon &amp; Raporlama</div>
-        </div>
-      </div>
-    </div>
+            <div class="bento-monogram">
+              <div class="monogram-letters">BŞ</div>
+              <div class="monogram-sub">Beyzanur Şengezer</div>
+            </div>
 
-    <div class="media-marquee reverse">
-      <div class="media-track">
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(224,95,208,0.32), transparent 65%);">
-          <span class="m-tag">YETKİNLİK</span>
-          <div class="m-title">Paydaş &amp; Ekip İletişimi</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(255,138,61,0.32), transparent 65%);">
-          <span class="m-tag">ARAÇLAR</span>
-          <div class="m-title">Jira · Notion · Figma</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(123,92,255,0.32), transparent 65%);">
-          <span class="m-tag">PLANLAMA</span>
-          <div class="m-title">Risk &amp; Kaynak Yönetimi</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(168,224,95,0.28), transparent 65%);">
-          <span class="m-tag">SUNUM</span>
-          <div class="m-title">Yönetici Özeti &amp; Veri Hikayesi</div>
-        </div>
-        <!-- Sonsuz döngü kopyası -->
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(224,95,208,0.32), transparent 65%);">
-          <span class="m-tag">YETKİNLİK</span>
-          <div class="m-title">Paydaş &amp; Ekip İletişimi</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(255,138,61,0.32), transparent 65%);">
-          <span class="m-tag">ARAÇLAR</span>
-          <div class="m-title">Jira · Notion · Figma</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(123,92,255,0.32), transparent 65%);">
-          <span class="m-tag">PLANLAMA</span>
-          <div class="m-title">Risk &amp; Kaynak Yönetimi</div>
-        </div>
-        <div class="m-tile" style="--tile-bg: radial-gradient(circle at 20% 80%, rgba(168,224,95,0.28), transparent 65%);">
-          <span class="m-tag">SUNUM</span>
-          <div class="m-title">Yönetici Özeti &amp; Veri Hikayesi</div>
+            <div class="bento-stats">
+              <div class="stat-box">
+                <div class="stat-num">+%25</div>
+                <div class="stat-label">Operasyonel Hızlanma</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num">360°</div>
+                <div class="stat-label">Süreç &amp; Paydaş Yönetimi</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HİZMETLER / UZMANLIK ALANLARI (KREM / LIGHT BÖLÜM) -->
-  <section id="about" class="services light" data-light="1">
-    <div class="wrap">
-      <h2 class="giant-title reveal">UZMANLIK</h2>
+  <!-- CROSSED DUAL RIBBON TICKER -->
+  <div class="ribbon-section" aria-hidden="true">
+    <div class="ribbon ribbon-dark">
+      <div class="ribbon-track">
+        <span>STRATEJİK PLANLAMA</span><span>◆</span>
+        <span>SÜREÇ MİMARİSİ</span><span>◆</span>
+        <span>VERİ GÖRSELLEŞTİRME</span><span>◆</span>
+        <span>ÇEVİK (AGILE) KOORDİNASYON</span><span>◆</span>
+        <span>KULLANICI ARAŞTIRMASI</span><span>◆</span>
+        <span>RİSK &amp; KAYNAK YÖNETİMİ</span><span>◆</span>
+        <span>STRATEJİK PLANLAMA</span><span>◆</span>
+        <span>SÜREÇ MİMARİSİ</span><span>◆</span>
+        <span>VERİ GÖRSELLEŞTİRME</span><span>◆</span>
+        <span>ÇEVİK (AGILE) KOORDİNASYON</span><span>◆</span>
+        <span>KULLANICI ARAŞTIRMASI</span><span>◆</span>
+        <span>RİSK &amp; KAYNAK YÖNETİMİ</span><span>◆</span>
+      </div>
+    </div>
+    <div class="ribbon ribbon-accent">
+      <div class="ribbon-track">
+        <span>BEYZANUR ŞENGEZER</span><span>✦</span>
+        <span>PROJE &amp; OPERASYON</span><span>✦</span>
+        <span>DİJİTAL DÖNÜŞÜM</span><span>✦</span>
+        <span>KARAR DESTEK SİSTEMLERİ</span><span>✦</span>
+        <span>KURUMSAL İLETİŞİM</span><span>✦</span>
+        <span>BEYZANUR ŞENGEZER</span><span>✦</span>
+        <span>PROJE &amp; OPERASYON</span><span>✦</span>
+        <span>DİJİTAL DÖNÜŞÜM</span><span>✦</span>
+        <span>KARAR DESTEK SİSTEMLERİ</span><span>✦</span>
+        <span>KURUMSAL İLETİŞİM</span><span>✦</span>
+      </div>
+    </div>
+  </div>
 
-      <div class="service-list">
-        <div class="service-row reveal">
-          <div class="s-num">01</div>
-          <div class="s-body">
-            <h3>Proje &amp; Süreç Yönetimi</h3>
-            <p>Uçtan uca proje planlaması, zaman çizelgesi takibi, kaynak dağılımı ve ekipler arası koordinasyon ile hedeflerin zamanında ve eksiksiz teslimi.</p>
-          </div>
+  <!-- CREAM SECTION: YAKLAŞIM & UZMANLIK BENTO MATRIX -->
+  <section id="uzmanlik" class="cream-sec" data-cream="1">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">01 // YAKLAŞIM &amp; YETKİNLİKLER</span>
+          <h2 class="sec-title">Nasıl <em>Değer</em> Üretiyorum?</h2>
         </div>
+        <p class="sec-desc">
+          Dağınık iş akışlarını ve ham verileri; ekiplerin günlük operasyonlarında doğrudan kullanabileceği yalın sistemlere dönüştürüyorum.
+        </p>
+      </div>
 
-        <div class="service-row reveal">
-          <div class="s-num">02</div>
-          <div class="s-body">
-            <h3>Dijital Süreç Geliştirme</h3>
-            <p>Operasyonel darboğazların analizi, iş akışlarının modern araçlarla (Notion, Jira, otomasyon şablonları) sadeleştirilmesi ve verimlilik artışı.</p>
+      <div class="expertise-bento">
+        <article class="ex-card wide reveal">
+          <div>
+            <div class="ex-top">
+              <span class="ex-index">(01)</span>
+              <span class="ex-pill">OPERASYON &amp; AKIŞ</span>
+            </div>
+            <h3>Uçtan Uca Proje &amp; Süreç Tasarımı</h3>
+            <p>
+              Proje kapsamının belirlenmesinden teslimat aşamasına kadar tüm adımların kırılımı, görev dağılımı, darboğaz tespiti ve standart operasyon prosedürlerinin (SOP) oluşturulması.
+            </p>
           </div>
-        </div>
-
-        <div class="service-row reveal">
-          <div class="s-num">03</div>
-          <div class="s-body">
-            <h3>Veri Analizi &amp; Raporlama</h3>
-            <p>Performans metriklerinin (KPI) takibi, karar destek panellerinin hazırlanması ve karmaşık verilerin anlaşılır yönetici sunumlarına dönüştürülmesi.</p>
+          <div class="ex-deliverables">
+            <span>Gantt &amp; Yol Haritası</span>
+            <span>SOP Dokümantasyonu</span>
+            <span>Paydaş Matrisi</span>
           </div>
-        </div>
+        </article>
 
-        <div class="service-row reveal">
-          <div class="s-num">04</div>
-          <div class="s-body">
+        <article class="ex-card wide reveal">
+          <div>
+            <div class="ex-top">
+              <span class="ex-index">(02)</span>
+              <span class="ex-pill">KARAR DESTEK</span>
+            </div>
+            <h3>Veri Analitiği &amp; Yönetici Raporlaması</h3>
+            <p>
+              Operasyonel metriklerin (KPI) düzenli izlenmesi, sapmaların erken tespiti ve üst yönetim için aksiyona dönüştürülebilir görsel özet panellerinin kurgulanması.
+            </p>
+          </div>
+          <div class="ex-deliverables">
+            <span>KPI Gösterge Paneli</span>
+            <span>Performans Analizi</span>
+            <span>Haftalık Yönetici Özeti</span>
+          </div>
+        </article>
+
+        <article class="ex-card reveal">
+          <div>
+            <div class="ex-top">
+              <span class="ex-index">(03)</span>
+              <span class="ex-pill">DİJİTAL ARAÇLAR</span>
+            </div>
+            <h3>Çalışma Alanı Otomasyonu</h3>
+            <p>
+              Notion, Jira ve Microsoft 365 üzerinde ekiplerin ortak hafızasını oluşturan şablon ve takip sistemlerinin kurulması.
+            </p>
+          </div>
+          <div class="ex-deliverables">
+            <span>Notion Mimarisi</span>
+            <span>Jira / Trello</span>
+          </div>
+        </article>
+
+        <article class="ex-card reveal">
+          <div>
+            <div class="ex-top">
+              <span class="ex-index">(04)</span>
+              <span class="ex-pill">İÇGÖRÜ</span>
+            </div>
             <h3>Kullanıcı &amp; Pazar Araştırması</h3>
-            <p>Rakip analizleri, kullanıcı geri bildirimlerinin sınıflandırılması ve ürün/hizmet yol haritasını besleyen stratejik içgörülerin oluşturulması.</p>
+            <p>
+              Sektörel eğilimlerin, rakip konumlandırmalarının ve kullanıcı geri bildirimlerinin ürün stratejisine entegre edilmesi.
+            </p>
+          </div>
+          <div class="ex-deliverables">
+            <span>Rakip Analizi</span>
+            <span>Kullanıcı Segmentasyonu</span>
+          </div>
+        </article>
+
+        <article class="ex-card reveal">
+          <div>
+            <div class="ex-top">
+              <span class="ex-index">(05)</span>
+              <span class="ex-pill">İLETİŞİM</span>
+            </div>
+            <h3>Çapraz Ekip Koordinasyonu</h3>
+            <p>
+              Teknik, operasyonel ve ticari ekipler arasında ortak dil kurarak teslimat takviminin aksamadan yürütülmesi.
+            </p>
+          </div>
+          <div class="ex-deliverables">
+            <span>Sprint Planlama</span>
+            <span>Risk Yönetimi</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASE STUDIES / VAKA ANALİZLERİ -->
+  <section id="vaka-analizleri" class="case-studies">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">02 // SEÇİLİ ÇALIŞMALAR</span>
+          <h2 class="sec-title">Vaka <em>Analizleri</em></h2>
+        </div>
+        <p class="sec-desc">
+          Gerçekleştirilen süreç iyileştirme, araştırma ve stratejik planlama çalışmalarından seçili örnekler.
+        </p>
+      </div>
+
+      <div class="cases-list">
+        <!-- Vaka 1 -->
+        <article class="case-card reveal">
+          <div class="case-info">
+            <div class="case-meta">
+              <span>VAKA 01</span>
+              <span>·</span>
+              <span>İÇ OPERASYON &amp; OTOMASYON</span>
+            </div>
+            <h3>Kurumsal İş Akışı &amp; Raporlama Standardizasyonu</h3>
+            <p>
+              Farklı ekiplerin dağınık yürüttüğü haftalık bildirim ve onay süreçlerini tek bir dijital merkezde toplayarak iletişim kayıplarını önleyen yeni operasyon şablonu.
+            </p>
+            <div class="case-metrics">
+              <div class="cm-item">
+                <strong>+%25</strong>
+                <span>Süreç Hızlanması</span>
+              </div>
+              <div class="cm-item">
+                <strong>-40%</strong>
+                <span>Manuel Raporlama Süresi</span>
+              </div>
+            </div>
+            <button class="btn-ghost open-drawer" data-case="0" data-hover="1" type="button">
+              <span>VAKA DETAYINI AÇ</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="case-visual open-drawer" data-case="0" data-hover="1">
+            <div class="mock-window">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>WORKFLOW_ANALYTICS.SYS</span>
+            </div>
+            <div class="mock-bars">
+              <div class="bar-row">
+                <span style="width:110px;">Onay Süresi</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 86%;"></div></div>
+                <span>%86</span>
+              </div>
+              <div class="bar-row">
+                <span style="width:110px;">Veri Doğruluğu</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 94%;"></div></div>
+                <span>%94</span>
+              </div>
+              <div class="bar-row">
+                <span style="width:110px;">Ekip Adaptasyonu</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 90%;"></div></div>
+                <span>%90</span>
+              </div>
+            </div>
+            <div class="mock-footer">
+              <span>Süreç Mimarisi &amp; KPI Paneli</span>
+              <span style="color: var(--accent-mint);">İncele ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vaka 2 -->
+        <article class="case-card reveal">
+          <div class="case-info">
+            <div class="case-meta">
+              <span>VAKA 02</span>
+              <span>·</span>
+              <span>KULLANICI &amp; PAZAR ARAŞTIRMASI</span>
+            </div>
+            <h3>Müşteri Geri Bildirim Sınıflandırma &amp; Yol Haritası</h3>
+            <p>
+              Çok kanallı müşteri geri bildirimlerinin etki/efor matrisine göre modellenmesi ve yeni dönem ürün geliştirme önceliklerine dönüştürülmesi çalışması.
+            </p>
+            <div class="case-metrics">
+              <div class="cm-item">
+                <strong>12+</strong>
+                <span>Analiz Edilen Segment</span>
+              </div>
+              <div class="cm-item">
+                <strong>Q1–Q4</strong>
+                <span>Stratejik Yol Haritası</span>
+              </div>
+            </div>
+            <button class="btn-ghost open-drawer" data-case="1" data-hover="1" type="button">
+              <span>VAKA DETAYINI AÇ</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="case-visual open-drawer" data-case="1" data-hover="1">
+            <div class="mock-window">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>INSIGHT_MATRIX.DB</span>
+            </div>
+            <div class="mock-bars">
+              <div class="bar-row">
+                <span style="width:110px;">Kullanıcı Memnuniyeti</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 92%;"></div></div>
+                <span>4.6/5</span>
+              </div>
+              <div class="bar-row">
+                <span style="width:110px;">Öncelik Uyumu</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 88%;"></div></div>
+                <span>%88</span>
+              </div>
+            </div>
+            <div class="mock-footer">
+              <span>Segmentasyon &amp; Önceliklendirme</span>
+              <span style="color: var(--accent-mint);">İncele ↗</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Vaka 3 -->
+        <article class="case-card reveal">
+          <div class="case-info">
+            <div class="case-meta">
+              <span>VAKA 03</span>
+              <span>·</span>
+              <span>AKADEMİK ARAŞTIRMA &amp; STRATEJİ</span>
+            </div>
+            <h3>Dijital Dönüşüm ve Sürdürülebilir İş Modelleri</h3>
+            <p>
+              Kurumların dijitalleşme yatırımlarının operasyonel dayanıklılık ve uzun vadeli sürdürülebilirlik hedefleriyle ilişkisini inceleyen bitirme araştırması.
+            </p>
+            <div class="case-metrics">
+              <div class="cm-item">
+                <strong>3.45</strong>
+                <span>Lisans Onur Derecesi</span>
+              </div>
+              <div class="cm-item">
+                <strong>Çok Kriterli</strong>
+                <span>Karar Modeli</span>
+              </div>
+            </div>
+            <button class="btn-ghost open-drawer" data-case="2" data-hover="1" type="button">
+              <span>VAKA DETAYINI AÇ</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div class="case-visual open-drawer" data-case="2" data-hover="1">
+            <div class="mock-window">
+              <div class="mock-dots"><i></i><i></i><i></i></div>
+              <span>RESEARCH_MODEL.PDF</span>
+            </div>
+            <div class="mock-bars">
+              <div class="bar-row">
+                <span style="width:110px;">Dijital Olgunluk</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 84%;"></div></div>
+                <span>0.84</span>
+              </div>
+              <div class="bar-row">
+                <span style="width:110px;">Sürdürülebilirlik</span>
+                <div class="bar-track"><div class="bar-fill" style="width: 91%;"></div></div>
+                <span>0.91</span>
+              </div>
+            </div>
+            <div class="mock-footer">
+              <span>Karşılaştırmalı Sektör Analizi</span>
+              <span style="color: var(--accent-mint);">İncele ↗</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KARİYER, EĞİTİM & YETKİNLİK SETİ -->
+  <section id="kariyer" class="career">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">03 // ÖZGEÇMİŞ</span>
+          <h2 class="sec-title">Kariyer &amp; <em>Eğitim</em></h2>
+        </div>
+        <p class="sec-desc">
+          Akademik altyapı ve profesyonel çalışma deneyiminin kronolojik özeti.
+        </p>
+      </div>
+
+      <div class="career-grid">
+        <!-- Sol Sütun: İş Deneyimi -->
+        <div class="track-col reveal">
+          <h3>İŞ DENEYİMİ</h3>
+
+          <!-- DÜZENLE: Deneyim 1 -->
+          <article class="t-card">
+            <div class="t-top">
+              <span class="t-period">2024 — GÜNÜMÜZ</span>
+              <span class="t-org">Örnek Teknoloji &amp; Danışmanlık · İstanbul</span>
+            </div>
+            <h4>Kıdemli Uzman / Proje Sorumlusu (Placeholder)</h4>
+            <p>
+              Operasyonel süreçlerin dijitalleştirilmesi, çapraz ekip koordinasyonu, kalite kontrol adımları ve haftalık üst yönetim performans raporlamalarının liderliği.
+            </p>
+          </article>
+
+          <!-- DÜZENLE: Deneyim 2 -->
+          <article class="t-card">
+            <div class="t-top">
+              <span class="t-period">2022 — 2024</span>
+              <span class="t-org">Global Çözümler Grubu · İstanbul</span>
+            </div>
+            <h4>Uzman Yardımcısı (Placeholder)</h4>
+            <p>
+              Pazar araştırması, müşteri portföyü analizi ve yeni ürün lansman süreçlerinde proje takvimi ile dokümantasyon akışının takibi.
+            </p>
+          </article>
+
+          <!-- DÜZENLE: Deneyim 3 -->
+          <article class="t-card">
+            <div class="t-top">
+              <span class="t-period">YAZ 2021</span>
+              <span class="t-org">Yenilikçi Girişim Stüdyosu · Ankara</span>
+            </div>
+            <h4>Proje &amp; Araştırma Stajyeri (Placeholder)</h4>
+            <p>
+              Rakip analizi, kullanıcı görüşmeleri notlarının tasnifi ve sunum hazırlık süreçlerine destek.
+            </p>
+          </article>
+        </div>
+
+        <!-- Sağ Sütun: Eğitim & Sertifikalar -->
+        <div class="track-col reveal">
+          <h3>EĞİTİM &amp; SERTİFİKALAR</h3>
+
+          <!-- DÜZENLE: Eğitim 1 -->
+          <article class="t-card">
+            <div class="t-top">
+              <span class="t-period">2018 — 2022</span>
+              <span class="t-org">Örnek Üniversitesi</span>
+            </div>
+            <h4>Lisans Derecesi — Bölüm Adı (Placeholder)</h4>
+            <p>
+              Genel Not Ortalaması: 3.45 / 4.00 (Onur Öğrencisi). Bitirme Tezi: Dijital Dönüşüm ve Sürdürülebilir İş Modelleri Analizi.
+            </p>
+          </article>
+
+          <!-- DÜZENLE: Sertifikalar -->
+          <article class="t-card">
+            <div class="t-top">
+              <span class="t-period">2023 — 2024</span>
+              <span class="t-org">Google &amp; Coursera Akademi</span>
+            </div>
+            <h4>Proje Yönetimi &amp; Veri Analitiği Sertifikaları</h4>
+            <p>
+              Çevik (Agile) proje yönetimi metodolojileri, karar destek modelleri ve ileri düzey veri görselleştirme uzmanlık eğitimleri.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Yetenekler & Yabancı Diller Bento Bar -->
+      <div class="skills-bento reveal">
+        <div class="sb-box">
+          <h4>ARAÇLAR &amp; TEKNİK YETKİNLİKLER</h4>
+          <div class="skill-chips">
+            <span>Proje Planlama (Agile / Scrum)</span>
+            <span>Süreç Modelleme</span>
+            <span>Veri Analizi &amp; KPI</span>
+            <span>Notion &amp; Jira</span>
+            <span>Microsoft Excel (İleri)</span>
+            <span>Figma &amp; Miro</span>
+            <span>Kurumsal Raporlama</span>
+            <span>Paydaş İletişimi</span>
+            <span>Stratejik Araştırma</span>
           </div>
         </div>
 
-        <div class="service-row reveal">
-          <div class="s-num">05</div>
-          <div class="s-body">
-            <h3>Kurumsal İletişim &amp; Dokümantasyon</h3>
-            <p>Standart operasyon prosedürleri (SOP), proje şartnameleri ve paydaş iletişim materyallerinin kurumsal standartlarda hazırlanması.</p>
+        <div class="sb-box">
+          <h4>YABANCI DİLLER</h4>
+          <div class="lang-list">
+            <div class="lang-row">
+              <strong>Türkçe</strong>
+              <span class="lang-lvl">ANA DİL</span>
+            </div>
+            <div class="lang-row">
+              <strong>İngilizce</strong>
+              <span class="lang-lvl">İLERİ SEVİYE (C1)</span>
+            </div>
+            <div class="lang-row">
+              <strong>Almanca (Örnek)</strong>
+              <span class="lang-lvl">TEMEL (A2)</span>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROJELER (STICKY STACKING KARTLAR) -->
-  <section id="projects" class="projects">
-    <div class="wrap">
-      <h2 class="giant-title reveal">PROJELER</h2>
+  <!-- CONTACT CALL TO ACTION -->
+  <section id="iletisim" class="contact-cta" data-cream="1">
+    <div class="container">
+      <div class="cta-panel reveal">
+        <div>
+          <span class="sec-kicker">04 // İLETİŞİM</span>
+          <h2 class="cta-headline">
+            Yeni Bir Projeyi veya Fırsatı <em>Birlikte</em> Konuşalım.
+          </h2>
+        </div>
 
-      <div class="project-stack">
-        <!-- Proje 01 -->
-        <article class="p-card" data-project="0">
-          <div class="p-head">
-            <div class="p-title-group">
-              <span class="p-num">01</span>
-              <h3 class="p-name">Kurumsal Süreç Optimizasyonu</h3>
-              <span class="p-tag">Operasyon · Dijital Dönüşüm</span>
-            </div>
-            <button class="pill-live open-detail" data-project="0" data-ch="1" type="button">
-              <span>PROJEYİ GÖR</span>
-              <span>→</span>
-            </button>
-          </div>
-          <div class="p-media">
-            <div class="pm open-detail" data-project="0" data-ch="1">
-              <div class="pm-art" style="background: radial-gradient(circle at 25% 25%, rgba(123,92,255,0.45), transparent 60%), radial-gradient(circle at 80% 75%, rgba(224,95,208,0.35), transparent 60%), #16161d;"></div>
-              <div class="pm-caption">
-                <h4>Uçtan Uca İş Akışı Yeniden Tasarımı</h4>
-                <p>Departmanlar arası onay ve raporlama sürelerinde %25 hızlanma sağlayan dijital şablon mimarisi.</p>
-              </div>
-            </div>
-            <div class="pm open-detail" data-project="0" data-ch="1">
-              <div class="pm-art" style="background: radial-gradient(circle at 70% 30%, rgba(255,138,61,0.4), transparent 60%), #18161f;"></div>
-              <div class="pm-caption">
-                <h4>KPI &amp; Performans Takip Sistemi</h4>
-                <p>Haftalık ve aylık operasyonel çıktıları otomatik özetleyen gösterge paneli.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proje 02 -->
-        <article class="p-card" data-project="1">
-          <div class="p-head">
-            <div class="p-title-group">
-              <span class="p-num">02</span>
-              <h3 class="p-name">Veri Odaklı Kullanıcı Araştırması</h3>
-              <span class="p-tag">Araştırma · Ürün Stratejisi</span>
-            </div>
-            <button class="pill-live open-detail" data-project="1" data-ch="1" type="button">
-              <span>PROJEYİ GÖR</span>
-              <span>→</span>
-            </button>
-          </div>
-          <div class="p-media">
-            <div class="pm open-detail" data-project="1" data-ch="1">
-              <div class="pm-art" style="background: radial-gradient(circle at 30% 70%, rgba(224,95,208,0.45), transparent 60%), radial-gradient(circle at 75% 20%, rgba(123,92,255,0.35), transparent 60%), #17141d;"></div>
-              <div class="pm-caption">
-                <h4>Müşteri Deneyimi &amp; Geri Bildirim Analizi</h4>
-                <p>Kullanıcı davranış verilerinin segmentasyonu ve öncelikli geliştirme alanlarının tespiti.</p>
-              </div>
-            </div>
-            <div class="pm open-detail" data-project="1" data-ch="1">
-              <div class="pm-art" style="background: radial-gradient(circle at 60% 40%, rgba(168,224,95,0.32), transparent 60%), #141918;"></div>
-              <div class="pm-caption">
-                <h4>Çeyreklik Ürün Yol Haritası</h4>
-                <p>Araştırma bulgularını aksiyon adımlarına dönüştüren stratejik planlama dokümanı.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Proje 03 -->
-        <article class="p-card" data-project="2">
-          <div class="p-head">
-            <div class="p-title-group">
-              <span class="p-num">03</span>
-              <h3 class="p-name">Sürdürülebilir İş Modelleri Analizi</h3>
-              <span class="p-tag">Akademik · Strateji</span>
-            </div>
-            <button class="pill-live open-detail" data-project="2" data-ch="1" type="button">
-              <span>PROJEYİ GÖR</span>
-              <span>→</span>
-            </button>
-          </div>
-          <div class="p-media">
-            <div class="pm open-detail" data-project="2" data-ch="1">
-              <div class="pm-art" style="background: radial-gradient(circle at 25% 30%, rgba(255,138,61,0.45), transparent 60%), radial-gradient(circle at 80% 75%, rgba(123,92,255,0.35), transparent 60%), #1b1615;"></div>
-              <div class="pm-caption">
-                <h4>Dijital Dönüşüm &amp; Sürdürülebilirlik Tezi</h4>
-                <p>Modern işletmelerde dijitalleşme yatırımlarının uzun vadeli kurumsal performansa etkisi.</p>
-              </div>
-            </div>
-            <div class="pm open-detail" data-project="2" data-ch="1">
-              <div class="pm-art" style="background: radial-gradient(circle at 50% 50%, rgba(201,164,255,0.38), transparent 65%), #16151d;"></div>
-              <div class="pm-caption">
-                <h4>Karşılaştırmalı Sektör Vaka Çalışması</h4>
-                <p>Veri görselleştirme ve çok kriterli karar verme modelleriyle desteklenen kapsamlı rapor.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEÇİLİ ÇALIŞMALAR & AKADEMİK İŞLER (2 SÜTUNLU GÖRSEL KARTLAR) -->
-  <section id="students" class="students">
-    <div class="wrap">
-      <h2 class="giant-title reveal">SEÇİLİ İŞLER</h2>
-      <p class="section-sub reveal">VAKA ÇALIŞMALARI · AKADEMİK PROJELER &amp; SUNUMLAR</p>
-
-      <div class="student-grid">
-        <article class="s-card reveal open-detail" data-project="0" data-ch="1">
-          <div class="thumb" style="background: linear-gradient(135deg, #2a1f4a, #121218);"></div>
-          <div class="veil"></div>
-          <div class="meta">
-            <h3>Operasyonel Verimlilik Raporu</h3>
-            <span>Süreç Analizi</span>
-          </div>
-        </article>
-
-        <article class="s-card reveal open-detail" data-project="1" data-ch="1">
-          <div class="thumb" style="background: linear-gradient(135deg, #3d1c38, #121218);"></div>
-          <div class="veil"></div>
-          <div class="meta">
-            <h3>Yeni Ürün Lansman Planı</h3>
-            <span>Go-To-Market</span>
-          </div>
-        </article>
-
-        <article class="s-card reveal open-detail" data-project="2" data-ch="1">
-          <div class="thumb" style="background: linear-gradient(135deg, #42281c, #121218);"></div>
-          <div class="veil"></div>
-          <div class="meta">
-            <h3>Dijital Dönüşüm Yol Haritası</h3>
-            <span>Strateji</span>
-          </div>
-        </article>
-
-        <article class="s-card reveal open-detail" data-project="0" data-ch="1">
-          <div class="thumb" style="background: linear-gradient(135deg, #1d332e, #121218);"></div>
-          <div class="veil"></div>
-          <div class="meta">
-            <h3>Paydaş İletişim Matrisi</h3>
-            <span>Proje Yönetimi</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- DENEYİM, EĞİTİM & YETENEKLER (2x2 GRID) -->
-  <section id="experience" class="experience">
-    <div class="wrap exp-wrap">
-      <h2 class="mid-title reveal">DENEYİM &amp; EĞİTİM</h2>
-
-      <div class="exp-grid">
-        <!-- DÜZENLE: Deneyim Kartı 1 -->
-        <article class="exp-card reveal">
-          <span class="per">2024 — GÜNÜMÜZ</span>
-          <h3>Örnek Teknoloji &amp; Danışmanlık</h3>
-          <div class="role">Kıdemli Uzman / Proje Sorumlusu (Placeholder)</div>
-          <p>
-            Şirket içi operasyonel süreçlerin dijitalleştirilmesi, paydaş iletişimi, zaman planlaması ve kalite kontrol süreçlerinin uçtan uca yönetimi. Haftalık performans raporları ve veri odaklı yönetici sunumlarının hazırlanması.
-          </p>
-        </article>
-
-        <!-- DÜZENLE: Deneyim Kartı 2 -->
-        <article class="exp-card reveal">
-          <span class="per">2022 — 2024</span>
-          <h3>Global Çözümler Grubu</h3>
-          <div class="role">Uzman Yardımcısı (Placeholder)</div>
-          <p>
-            Müşteri portföyü analizi, pazar araştırmaları ve yeni ürün lansman çalışmalarında çapraz fonksiyonlu ekiplerle koordinasyon sağlanarak projelerin zamanında teslimi.
-          </p>
-        </article>
-
-        <!-- DÜZENLE: Eğitim Kartı -->
-        <article class="exp-card reveal">
-          <span class="per">EĞİTİM</span>
-          <div class="edu-item">
-            <h3>Örnek Üniversitesi</h3>
-            <div class="role">2018 — 2022 · Lisans Derecesi (Bölüm Adı) · 3.45 GPA</div>
-            <p>Onur Öğrencisi · Bitirme Projesi: Dijital Dönüşüm ve Sürdürülebilir İş Modelleri Analizi.</p>
-          </div>
-          <div class="edu-item">
-            <h3>Anadolu / Fen Lisesi (Placeholder)</h3>
-            <div class="role">2014 — 2018</div>
-            <p>Yabancı Dil: İngilizce (İleri Seviye · C1)</p>
-          </div>
-        </article>
-
-        <!-- DÜZENLE: Yetenekler Kartı -->
-        <article class="exp-card reveal">
-          <span class="per">YETENEKLER &amp; ARAÇLAR</span>
-          <h3>Yetkinlik Seti</h3>
-          <div class="tags">
-            <span>Proje Yönetimi</span>
-            <span>Stratejik Planlama</span>
-            <span>Veri Analizi</span>
-            <span>Süreç Geliştirme</span>
-            <span>Jira &amp; Trello</span>
-            <span>Notion</span>
-            <span>Figma</span>
-            <span>Microsoft 365 &amp; Excel</span>
-            <span>Google Workspace</span>
-            <span>Sunum &amp; Raporlama</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- İLETİŞİM (KREM / LIGHT BÖLÜM) -->
-  <section id="contact" class="contact light" data-light="1">
-    <div class="wrap">
-      <h2 class="giant-title reveal">İLETİŞİM</h2>
-
-      <div class="contact-row reveal">
-        <!-- DÜZENLE: E-posta Adresi -->
-        <a class="contact-mail" href="mailto:iletisim@beyzanursengezer.com" data-ch="1">
-          iletisim@beyzanursengezer.com
-        </a>
-
-        <div class="contact-actions">
-          <a class="pill-outline-dark" href="mailto:iletisim@beyzanursengezer.com" data-ch="1">
-            <span>E-POSTA GÖNDER</span>
-            <span>→</span>
+        <div class="cta-bar">
+          <!-- DÜZENLE: E-posta Adresi -->
+          <a href="mailto:iletisim@beyzanursengezer.com" class="mail-big" data-hover="1">
+            iletisim@beyzanursengezer.com
           </a>
-          <button class="pill-outline-dark" onclick="window.print()" data-ch="1" type="button">
-            <span>PDF CV İNDİR</span>
-            <span>↓</span>
-          </button>
+
+          <div class="cta-btns">
+            <button class="btn-ghost" id="copyMailBtn" data-mail="iletisim@beyzanursengezer.com" data-hover="1" type="button">
+              <span id="copyText">ADRESİ KOPYALA</span>
+              <span>⧉</span>
+            </button>
+            <a href="mailto:iletisim@beyzanursengezer.com" class="btn-grad" data-hover="1">
+              <span>E-POSTA GÖNDER</span>
+              <span>↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1763,255 +1841,201 @@
 
   <!-- FOOTER -->
   <footer>
-    <div class="wrap-wide">
-      <div class="footer-top">
-        <div class="footer-stroke-name">BEYZANUR ŞENGEZER</div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="nav-brand">
+          <span class="live-dot"></span>
+          <span>BEYZANUR ŞENGEZER — PORTFOLYO &amp; CV</span>
+        </div>
 
-        <div class="footer-cols">
-          <div class="f-col">
-            <h4>SOSYAL</h4>
-            <ul>
-              <li><a href="https://linkedin.com/in/beyzanursengezer" target="_blank" rel="noopener" data-ch="1">LinkedIn</a></li>
-              <li><a href="https://github.com/Bejzush" target="_blank" rel="noopener" data-ch="1">GitHub</a></li>
-              <li><a href="#projects" data-ch="1">Portfolyo</a></li>
-            </ul>
-          </div>
-
-          <div class="f-col">
-            <h4>İLETİŞİM</h4>
-            <ul>
-              <li><a href="mailto:iletisim@beyzanursengezer.com" data-ch="1">iletisim@beyzanursengezer.com</a></li>
-              <li><span>İstanbul, Türkiye</span></li>
-            </ul>
-          </div>
+        <div class="footer-links">
+          <a href="https://linkedin.com/in/beyzanursengezer" target="_blank" rel="noopener" data-hover="1">LinkedIn ↗</a>
+          <a href="https://github.com/Bejzush" target="_blank" rel="noopener" data-hover="1">GitHub ↗</a>
+          <a href="#hero" data-hover="1">Yukarı Çık ↑</a>
         </div>
       </div>
-    </div>
 
-    <!-- Senanur Gürci Stilinde Renkli Geometrik Şekil Şeridi -->
-    <div class="footer-shapes" aria-hidden="true">
-      <div class="shape sh-1"></div>
-      <div class="shape sh-2"></div>
-      <div class="shape sh-3"></div>
-      <div class="shape sh-4"></div>
-      <div class="shape sh-5"></div>
-      <div class="shape sh-6"></div>
-      <div class="shape sh-7"></div>
-      <div class="shape sh-8"></div>
-    </div>
+      <div class="watermark" aria-hidden="true">BEYZANUR ŞENGEZER</div>
 
-    <div class="wrap-wide">
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> Beyzanur Şengezer</span>
-        <span>İstanbul, Türkiye</span>
+      <div class="footer-meta">
+        <span>© <span id="year"></span> Beyzanur Şengezer · Tüm Hakları Saklıdır.</span>
+        <span>İSTANBUL, TÜRKİYE · GMT+3 (<span id="istTime">--:--</span>)</span>
       </div>
     </div>
   </footer>
 
-  <!-- SLIDE-UP PROJE DETAY MODAL (OVERLAY) -->
-  <aside id="detailModal" class="detail" aria-hidden="true">
-    <div class="detail-top">
-      <span class="detail-brand">BEYZANUR ŞENGEZER</span>
-      <button class="detail-close" id="closeDetail" data-ch="1" type="button">KAPAT ✕</button>
+  <!-- SLIDE-OVER CASE STUDY DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="caseDrawer" aria-hidden="true">
+    <div class="drawer-head">
+      <span class="drawer-tag" id="drTag">VAKA ANALİZİ</span>
+      <button class="drawer-close" id="closeDrawerBtn" data-hover="1" type="button">KAPAT ✕</button>
     </div>
-
-    <div class="detail-hero">
-      <span class="g" id="dCategory">OPERASYON · DİJİTAL DÖNÜŞÜM</span>
-      <h2 id="dTitle">KURUMSAL SÜREÇ OPTİMİZASYONU</h2>
-      <p id="dDesc"></p>
-    </div>
-
-    <div class="detail-gallery" id="dGallery"></div>
-
-    <div class="detail-nav">
-      <button class="pill-live" id="prevProj" data-ch="1" type="button">← ÖNCEKİ PROJE</button>
-      <button class="pill-live" id="nextProj" data-ch="1" type="button">SONRAKİ PROJE →</button>
-    </div>
+    <h2 id="drTitle"></h2>
+    <p class="drawer-lead" id="drLead"></p>
+    <div class="drawer-steps" id="drSteps"></div>
   </aside>
 
   <script>
-    // Yıl
+    // Yıl & İstanbul Saati
     document.getElementById('year').textContent = new Date().getFullYear();
-
-    // 1. ÖZEL İMLEÇ (CURSOR), GLOW & CANVAS TRAIL
-    const glow = document.getElementById('glow');
-    const ring = document.getElementById('cursor-ring');
-    const dot = document.getElementById('cursor-dot');
-    const canvas = document.getElementById('trail');
-    const ctx = canvas.getContext('2d');
-
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
-    const points = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+    function updateClock() {
+      try {
+        const now = new Date().toLocaleTimeString('tr-TR', {
+          timeZone: 'Europe/Istanbul',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+        document.getElementById('istTime').textContent = now;
+      } catch (e) {}
     }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // 1. Özel İmleç & Ambient Spotlight
+    const glow = document.getElementById('ambient-glow');
+    const cOuter = document.getElementById('cursor-outer');
+    const cInner = document.getElementById('cursor-inner');
+    let mx = window.innerWidth / 2, my = window.innerHeight / 2;
+    let ox = mx, oy = my;
 
     window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-      dot.style.left = mouseX + 'px';
-      dot.style.top = mouseY + 'px';
-      glow.style.left = mouseX + 'px';
-      glow.style.top = mouseY + 'px';
-      points.push({ x: mouseX, y: mouseY, age: 0 });
+      mx = e.clientX;
+      my = e.clientY;
+      cInner.style.left = mx + 'px';
+      cInner.style.top = my + 'px';
+      glow.style.left = mx + 'px';
+      glow.style.top = my + 'px';
     });
 
-    function animateCursor() {
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
-      ring.style.left = ringX + 'px';
-      ring.style.top = ringY + 'px';
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = points.length - 1; i >= 0; i--) {
-        points[i].age += 1;
-        if (points[i].age > 22) {
-          points.splice(i, 1);
-        }
-      }
-      if (points.length > 1) {
-        ctx.beginPath();
-        for (let i = 0; i < points.length; i++) {
-          const p = points[i];
-          if (i === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        }
-        ctx.strokeStyle = 'rgba(201, 164, 255, 0.22)';
-        ctx.lineWidth = 2;
-        ctx.lineCap = 'round';
-        ctx.stroke();
-      }
-      requestAnimationFrame(animateCursor);
+    function loopCursor() {
+      ox += (mx - ox) * 0.18;
+      oy += (my - oy) * 0.18;
+      cOuter.style.left = ox + 'px';
+      cOuter.style.top = oy + 'px';
+      requestAnimationFrame(loopCursor);
     }
-    animateCursor();
+    loopCursor();
 
-    document.querySelectorAll('[data-ch="1"]').forEach((el) => {
-      el.addEventListener('mouseenter', () => ring.classList.add('active'));
-      el.addEventListener('mouseleave', () => ring.classList.remove('active'));
+    document.querySelectorAll('[data-hover="1"]').forEach((el) => {
+      el.addEventListener('mouseenter', () => cOuter.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cOuter.classList.remove('hover'));
     });
 
-    // 2. HERO PORTRE 3D TILT EFEKTİ
-    const tiltCard = document.getElementById('tiltCard');
-    if (tiltCard) {
+    // 2. Hero Bento 3D Tilt
+    const bentoTilt = document.getElementById('bentoTilt');
+    if (bentoTilt) {
       window.addEventListener('mousemove', (e) => {
-        const rx = ((e.clientY / window.innerHeight) - 0.5) * -12;
-        const ry = ((e.clientX / window.innerWidth) - 0.5) * 14;
-        tiltCard.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -10;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 12;
+        bentoTilt.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
       });
     }
 
-    // 3. HEADER .on-light GEÇİŞİ & SCROLL REVEAL
-    const header = document.getElementById('header');
-    const lightSections = document.querySelectorAll('[data-light="1"]');
+    // 3. Yüzen Menü Krem Bölümlerde Renk Değişimi & Scroll Reveal
+    const navPill = document.getElementById('navPill');
+    const creamSections = document.querySelectorAll('[data-cream="1"]');
 
-    function checkHeaderLight() {
-      const y = 32;
-      let onLight = false;
-      lightSections.forEach((sec) => {
+    function updateNavTheme() {
+      let onCream = false;
+      creamSections.forEach((sec) => {
         const r = sec.getBoundingClientRect();
-        if (r.top <= y && r.bottom >= y) onLight = true;
+        if (r.top <= 50 && r.bottom >= 50) onCream = true;
       });
-      header.classList.toggle('on-light', onLight);
+      navPill.classList.toggle('on-cream', onCream);
     }
-    window.addEventListener('scroll', checkHeaderLight, { passive: true });
-    checkHeaderLight();
+    window.addEventListener('scroll', updateNavTheme, { passive: true });
+    updateNavTheme();
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('in');
-        }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) en.target.classList.add('in');
       });
-    }, { threshold: 0.14 });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    // 4. E-Posta Kopyalama Butonu
+    const copyBtn = document.getElementById('copyMailBtn');
+    const copyText = document.getElementById('copyText');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const mail = copyBtn.getAttribute('data-mail');
+        navigator.clipboard.writeText(mail).then(() => {
+          copyText.textContent = 'KOPYALANDI ✓';
+          setTimeout(() => { copyText.textContent = 'ADRESİ KOPYALA'; }, 2200);
+        });
+      });
+    }
 
-    // 4. PROJE DETAY OVERLAY MODAL
-    const projectsData = [
+    // 5. Sağdan Açılan Vaka Analizi Drawer
+    const casesData = [
       {
-        category: 'OPERASYON · DİJİTAL DÖNÜŞÜM',
-        title: 'KURUMSAL SÜREÇ OPTİMİZASYONU',
-        desc: 'Şirket içi departmanlar arasındaki iş akışlarını standartlaştırmak, onay darboğazlarını ortadan kaldırmak ve haftalık raporlama süresini %25 kısaltmak amacıyla tasarlanan uçtan uca dijital süreç mimarisi.',
-        cards: [
-          { title: '01 · Süreç Haritalama & Darboğaz Analizi', bg: 'radial-gradient(circle at 20% 20%, rgba(123,92,255,0.45), transparent 65%), #171622' },
-          { title: '02 · Otomasyon & Onay Şablonları', bg: 'radial-gradient(circle at 80% 30%, rgba(224,95,208,0.45), transparent 65%), #1c1520' },
-          { title: '03 · Yönetici KPI Gösterge Paneli', bg: 'radial-gradient(circle at 40% 80%, rgba(255,138,61,0.42), transparent 65%), #1e1815' }
+        tag: 'VAKA 01 // OPERASYON & OTOMASYON',
+        title: 'Kurumsal İş Akışı & Raporlama Standardizasyonu',
+        lead: 'Farklı departmanların haftalık operasyonel verilerini tek bir merkezde toplayan ve onay darboğazlarını çözen süreç tasarımı.',
+        steps: [
+          { title: '1. Problem & Mevcut Durum Tespiti', text: 'Ekipler arası e-posta ve dağınık tablolarla yürüyen süreçlerin haftalık 6 saate varan zaman kaybına yol açtığı belirlendi.' },
+          { title: '2. Mimari & Şablon Kurulumu', text: 'Standart görev kartları, otomatik durum bildirimleri ve merkezi KPI takip matrisi oluşturuldu.' },
+          { title: '3. Kazanım & Sonuç', text: 'Onay ve teslimat sürelerinde %25 hızlanma, haftalık yönetici raporlamasında %40 süre tasarrufu sağlandı.' }
         ]
       },
       {
-        category: 'ARAŞTIRMA · ÜRÜN STRATEJİSİ',
-        title: 'VERİ ODAKLI KULLANICI ARAŞTIRMASI',
-        desc: 'Müşteri geri bildirimlerinin nitel ve nicel yöntemlerle sınıflandırılması, önceliklendirme matrisinin oluşturulması ve çeyreklik ürün geliştirme yol haritasına dönüştürülmesi projesi.',
-        cards: [
-          { title: '01 · Kullanıcı Segmentasyonu & Anket Analizi', bg: 'radial-gradient(circle at 30% 30%, rgba(224,95,208,0.45), transparent 65%), #1d1520' },
-          { title: '02 · Rakip & Pazar Karşılaştırma Matrisi', bg: 'radial-gradient(circle at 70% 70%, rgba(168,224,95,0.38), transparent 65%), #151d18' },
-          { title: '03 · Stratejik Yol Haritası Sunumu', bg: 'radial-gradient(circle at 50% 20%, rgba(123,92,255,0.45), transparent 65%), #161622' }
+        tag: 'VAKA 02 // ARAŞTIRMA & STRATEJİ',
+        title: 'Müşteri Geri Bildirim Sınıflandırma & Yol Haritası',
+        lead: 'Kullanıcı taleplerinin nicel ve nitel etki puanlarıyla önceliklendirilerek ürün stratejisine entegre edilmesi.',
+        steps: [
+          { title: '1. Veri Toplama & Taksonomi', text: 'Farklı kanallardan gelen geri bildirimler 12 ana tema altında sınıflandırıldı.' },
+          { title: '2. Etki / Efor Modellemesi', text: 'Her geliştirme önerisi iş değeri ve uygulama karmaşıklığına göre puanlandı.' },
+          { title: '3. Kazanım & Sonuç', text: 'Paydaşların tamamının uzlaştığı şeffaf bir Q1–Q4 ürün yol haritası devreye alındı.' }
         ]
       },
       {
-        category: 'AKADEMİK · STRATEJİ',
-        title: 'SÜRDÜRÜLEBİLİR İŞ MODELLERİ ANALİZİ',
-        desc: 'Dijital dönüşüm yatırımlarının kurumsal sürdürülebilirlik ve operasyonel esneklik üzerindeki etkilerini inceleyen kapsamlı bitirme araştırması ve vaka analizi.',
-        cards: [
-          { title: '01 · Literatür & Sektör Veri Seti', bg: 'radial-gradient(circle at 25% 75%, rgba(255,138,61,0.45), transparent 65%), #1f1714' },
-          { title: '02 · Çok Kriterli Karar Modeli', bg: 'radial-gradient(circle at 75% 25%, rgba(201,164,255,0.42), transparent 65%), #191622' },
-          { title: '03 · Bulgular & Kurumsal Öneri Raporu', bg: 'radial-gradient(circle at 50% 50%, rgba(123,92,255,0.45), transparent 65%), #151520' }
+        tag: 'VAKA 03 // AKADEMİK ARAŞTIRMA',
+        title: 'Dijital Dönüşüm ve Sürdürülebilir İş Modelleri',
+        lead: 'Dijitalleşme yatırımlarının uzun vadeli kurumsal dayanıklılık ve sürdürülebilirlik metriklerine etkisini inceleyen bitirme projesi.',
+        steps: [
+          { title: '1. Literatür & Veri Seti', text: 'Farklı ölçekteki işletmelerin dijital olgunluk ve operasyonel esneklik göstergeleri incelendi.' },
+          { title: '2. Çok Kriterli Karar Analizi', text: 'Yatırım önceliklerini belirlemek üzere ağırlıklandırılmış karar matrisi kurgulandı.' },
+          { title: '3. Çıktı', text: '3.45 / 4.00 Onur derecesiyle tamamlanan kapsamlı stratejik değerlendirme raporu.' }
         ]
       }
     ];
 
-    const detailModal = document.getElementById('detailModal');
-    const dCategory = document.getElementById('dCategory');
-    const dTitle = document.getElementById('dTitle');
-    const dDesc = document.getElementById('dDesc');
-    const dGallery = document.getElementById('dGallery');
-    let currentProj = 0;
+    const drawer = document.getElementById('caseDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
 
-    function renderDetail(idx) {
-      currentProj = (idx + projectsData.length) % projectsData.length;
-      const item = projectsData[currentProj];
-      dCategory.textContent = item.category;
-      dTitle.textContent = item.title;
-      dDesc.textContent = item.desc;
-      dGallery.innerHTML = item.cards.map((c) => `
-        <figure style="background: ${c.bg};">
-          <figcaption>${c.title}</figcaption>
-        </figure>
+    function openCaseDrawer(idx) {
+      const item = casesData[idx] || casesData[0];
+      document.getElementById('drTag').textContent = item.tag;
+      document.getElementById('drTitle').textContent = item.title;
+      document.getElementById('drLead').textContent = item.lead;
+      document.getElementById('drSteps').innerHTML = item.steps.map((s) => `
+        <div class="d-step">
+          <strong>${s.title}</strong>
+          <p>${s.text}</p>
+        </div>
       `).join('');
+      drawer.classList.add('open');
+      backdrop.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
     }
 
-    function openDetail(idx) {
-      renderDetail(idx);
-      detailModal.classList.add('open');
-      detailModal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
+    function closeCaseDrawer() {
+      drawer.classList.remove('open');
+      backdrop.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
     }
 
-    function closeDetail() {
-      detailModal.classList.remove('open');
-      detailModal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-    }
-
-    document.querySelectorAll('.open-detail').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const idx = parseInt(btn.getAttribute('data-project') || '0', 10);
-        openDetail(idx);
+    document.querySelectorAll('.open-drawer').forEach((el) => {
+      el.addEventListener('click', () => {
+        openCaseDrawer(parseInt(el.getAttribute('data-case') || '0', 10));
       });
     });
 
-    document.getElementById('closeDetail').addEventListener('click', closeDetail);
-    document.getElementById('prevProj').addEventListener('click', () => renderDetail(currentProj - 1));
-    document.getElementById('nextProj').addEventListener('click', () => renderDetail(currentProj + 1));
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeCaseDrawer);
+    backdrop.addEventListener('click', closeCaseDrawer);
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && detailModal.classList.contains('open')) closeDetail();
+      if (e.key === 'Escape') closeCaseDrawer();
     });
   </script>
 </body>
