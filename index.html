@@ -3,52 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beyzanur Şengezer — Grafik Tasarım &amp; 3D Görsel İletişim Portfolyosu</title>
-  <meta name="description" content="Beyzanur Şengezer — Grafik Tasarım Uzmanı. Kurumsal kimlik, marka tasarımı, 3D modelleme & animasyon (Blender), editoryal tasarım, illüstrasyon ve sosyal medya portfolyosu." />
-  <meta property="og:title" content="Beyzanur Şengezer — Grafik Tasarım & 3D Portfolyo" />
+  <title>Beyzanur Şengezer — Grafik Tasarım ve 3D Görsel İletişim</title>
+  <meta name="description" content="Beyzanur Şengezer grafik tasarım ve 3D görsel iletişim portfolyosu. Marka kimliği, basılı yayın, illüstrasyon ve Blender 3D animasyon çalışmaları." />
+  <meta property="og:title" content="Beyzanur Şengezer — Grafik Tasarım Portfolyosu" />
   <meta property="og:description" content="MURA Coffee, NeoWare, GYV Kurumsal Kimlik, 3D Blender Animasyonları, Dergi, Poster ve İllüstrasyon Seçkisi." />
   <meta property="og:image" content="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/1742f8f0-528b-4a0a-b97b-af3e62fc0a78_rw_1920.jpg?h=0dc6b573f50df7de1d9e659a21d2feeb" />
   <meta property="og:type" content="website" />
 
-  <!-- Google Fonts: Unbounded, Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Fonts: Instrument Sans (Interface), Newsreader (Headlines), JetBrains Mono (Meta & Figures) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet" />
 
   <style>
+    /* Unslop Warm Neutral Ramp & Tokens (CC BY 4.0 Damir Sokolovsky @heydamir) */
     :root {
-      --bg: #0b0c0e;
-      --bg-alt: #121418;
-      --card: #16181d;
-      --card-hover: #1c1f26;
-      --text: #f5f4f0;
-      --muted: #9ca3af;
-      --faint: #646b78;
-      --line: rgba(255, 255, 255, 0.11);
-      --line-strong: rgba(255, 255, 255, 0.25);
-      /* NeoWare projesindeki imza Acid-Lime & Sıcak Mercan vurgusu */
-      --lime: #c4f042;
-      --lime-soft: rgba(196, 240, 66, 0.12);
-      --coral: #ff6b4a;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --display: "Unbounded", sans-serif;
-      --serif: "Instrument Serif", Georgia, serif;
-      --sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --bg-deep: #12110f;
+      --bg: #161513;
+      --card: #1c1a18;
+      --raised: #262421;
+      --hairline: rgba(239, 233, 222, 0.08);
+      --hairline-strong: rgba(239, 233, 222, 0.16);
+      --text: #efe9de;
+      --text-sec: #aaa398;
+      --text-muted: #8a847a;
+      /* Single brand accent derived from NeoWare identity */
+      --accent: #b8e038;
+      --btn-bg: #efe9de;
+      --btn-text: #161513;
+      --top-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --serif: "Newsreader", Georgia, serif;
       --mono: "JetBrains Mono", monospace;
     }
 
     [data-theme="light"] {
-      --bg: #f5f3ed;
-      --bg-alt: #ebe7de;
-      --card: #ffffff;
-      --card-hover: #fcfbf9;
-      --text: #111215;
-      --muted: #4b5563;
-      --faint: #6b7280;
-      --line: rgba(17, 18, 21, 0.12);
-      --line-strong: rgba(17, 18, 21, 0.28);
-      --lime: #5c7c00;
-      --lime-soft: rgba(164, 212, 22, 0.2);
+      --bg-deep: #efe9df;
+      --bg: #f7f4ee;
+      --card: #fdfbf7;
+      --raised: #efe9df;
+      --hairline: rgba(31, 27, 22, 0.08);
+      --hairline-strong: rgba(31, 27, 22, 0.16);
+      --text: #1f1b16;
+      --text-sec: #5e554a;
+      --text-muted: #7b7266;
+      --accent: #4d6600;
+      --btn-bg: #1f1b16;
+      --btn-text: #fdfbf7;
+      --top-highlight: 0 1px 2px rgba(0, 0, 0, 0.05);
     }
 
     *, *::before, *::after {
@@ -59,19 +62,20 @@
 
     html {
       scroll-behavior: smooth;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
     body {
       font-family: var(--sans);
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      font-size: 16px;
-      line-height: 1.6;
-      overflow-x: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 400;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease);
     }
 
     a {
@@ -81,10 +85,17 @@
 
     button {
       font-family: inherit;
+      font-size: inherit;
       background: none;
       border: none;
       color: inherit;
       cursor: pointer;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     img {
@@ -92,490 +103,428 @@
       max-width: 100%;
     }
 
-    /* CUSTOM MAGNETIC CURSOR BADGE */
-    #cursor-badge {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 9999;
-      pointer-events: none;
-      padding: 10px 18px;
-      border-radius: 100px;
-      background: #c4f042;
-      color: #0b0c0e;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      transform: translate(-50%, -50%) scale(0);
-      transition: transform 0.3s var(--ease);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
+    .icon {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
     }
 
-    #cursor-badge.active {
-      transform: translate(-50%, -50%) scale(1);
-    }
-
-    @media (pointer: coarse) {
-      #cursor-badge {
-        display: none !important;
-      }
-    }
-
+    /* LAYOUT CONTAINER (4px Grid: 32px desktop padding, 24px mobile) */
     .container {
-      max-width: 1380px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 0 32px;
     }
 
-    /* SWISS ARCHITECTURAL TOP GRID BAR */
-    .swiss-header {
+    /* HEADER (60px height, quiet chrome) */
+    .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: color-mix(in srgb, var(--bg) 86%, transparent);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
+      height: 60px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
     }
 
-    .swiss-grid {
-      max-width: 1380px;
+    .header-inner {
+      max-width: 1360px;
+      height: 100%;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.1fr 1.2fr 1fr auto;
+      padding: 0 32px;
+      display: flex;
       align-items: center;
-      border-left: 1px solid var(--line);
-      border-right: 1px solid var(--line);
+      justify-content: space-between;
+      gap: 24px;
     }
 
-    .sg-cell {
-      padding: 16px 22px;
-      border-right: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 12px;
-      display: flex;
+    .wordmark {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      min-height: 58px;
-    }
-
-    .sg-cell:last-child {
-      border-right: none;
-      justify-content: flex-end;
-      gap: 12px;
-    }
-
-    .brand-mark {
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-sq {
-      width: 12px;
-      height: 12px;
-      background: #c4f042;
-      display: inline-block;
-      border-radius: 3px;
-    }
-
-    .pulse-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-    }
-
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .header-nav a {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .header-nav a:hover {
+      font-size: 16px;
+      line-height: 1;
+      font-weight: 500;
       color: var(--text);
     }
 
-    .theme-btn {
-      padding: 7px 13px;
-      border-radius: 100px;
-      border: 1px solid var(--line-strong);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      transition: background 0.2s ease, color 0.2s ease;
+    .wordmark-glyph {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background-color: var(--accent);
+      display: inline-block;
     }
 
-    .theme-btn:hover {
-      background: var(--text);
-      color: var(--bg);
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
-    /* HERO SECTION: STUDIO SHOWCASE */
+    .nav-item {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--text-sec);
+      transition: color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+
+    .nav-item:hover {
+      color: var(--text);
+      background-color: var(--raised);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-nav {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--card);
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      transition: color 150ms var(--ease), background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn-nav:hover {
+      color: var(--text);
+      background-color: var(--raised);
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-nav:active {
+      transform: scale(0.98);
+    }
+
+    /* HERO SECTION — ASYMMETRIC SPLIT */
     .hero {
-      padding: 64px 0 80px;
-      border-bottom: 1px solid var(--line);
+      padding: 80px 0;
+      border-bottom: 1px solid var(--hairline);
     }
 
-    .hero-layout {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.18fr 1fr;
+      grid-template-columns: 5fr 7fr;
       gap: 48px;
       align-items: center;
     }
 
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 7px 15px;
-      border-radius: 100px;
-      background: var(--lime-soft);
-      color: var(--lime);
+    .hero-meta {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      margin-bottom: 24px;
-    }
-
-    .hero-title {
-      font-family: var(--display);
-      font-size: clamp(38px, 5.4vw, 78px);
-      font-weight: 800;
-      line-height: 1.02;
-      letter-spacing: -0.035em;
-      margin-bottom: 24px;
-    }
-
-    .hero-title em {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.18em;
-      color: var(--lime);
-      padding: 0 4px;
-    }
-
-    .hero-bio {
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 56ch;
-      margin-bottom: 30px;
-      line-height: 1.68;
-    }
-
-    .hero-bio strong {
-      color: var(--text);
-    }
-
-    .discipline-pills {
+      line-height: 16px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 8px;
-      margin-bottom: 34px;
     }
 
-    .discipline-pills span {
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--line);
-      background: var(--bg-alt);
-      font-family: var(--mono);
-      font-size: 12px;
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-size: 56px;
+      line-height: 1.05;
+      font-weight: 400;
+      letter-spacing: -0.025em;
       color: var(--text);
+      margin-bottom: 20px;
     }
 
-    .hero-ctas {
+    .hero-sub {
+      font-size: 18px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--text-sec);
+      max-width: 36rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
       display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn-lime {
-      display: inline-flex;
       align-items: center;
       gap: 12px;
-      padding: 16px 30px;
-      border-radius: 100px;
-      background: #c4f042;
-      color: #0b0c0e;
-      font-family: var(--display);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      flex-wrap: wrap;
     }
 
-    .btn-lime:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 32px rgba(196, 240, 66, 0.32);
-    }
-
-    .btn-outline {
+    .btn-primary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      box-shadow: var(--top-highlight);
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 16px 26px;
-      border-radius: 100px;
-      border: 1px solid var(--line-strong);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+      gap: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      transition: opacity 150ms var(--ease), transform 120ms var(--ease);
     }
 
-    .btn-outline:hover {
-      background: var(--text);
-      color: var(--bg);
-      transform: translateY(-3px);
+    .btn-primary:hover {
+      opacity: 0.92;
     }
 
-    /* HERO RIGHT: INTERACTIVE 4-CARD REAL ARTWORK MOSAIC */
-    .hero-mosaic {
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 8px;
+      background-color: var(--raised);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--hairline-strong);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.98);
+    }
+
+    /* HERO MOMENT: REAL PRODUCT PREVIEW SHEET (Nested radius: 16px outer - 8px padding = 8px inner) */
+    .hero-sheet {
+      background-color: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 8px;
+    }
+
+    .hero-sheet-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      grid-template-rows: 230px 210px;
-      gap: 14px;
-      position: relative;
+      grid-template-columns: 7fr 5fr;
+      gap: 8px;
     }
 
-    .mosaic-item {
+    .sheet-frame {
       position: relative;
-      border-radius: 20px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1px solid var(--line);
-      background: var(--card);
+      background-color: var(--bg-deep);
+      aspect-ratio: 16 / 11;
       cursor: pointer;
     }
 
-    .mosaic-item:first-child {
-      grid-row: span 2;
-    }
-
-    .mosaic-item img {
+    .sheet-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.65s var(--ease);
+      transition: opacity 180ms var(--ease);
     }
 
-    .mosaic-item:hover img {
-      transform: scale(1.07);
+    .sheet-frame:hover img {
+      opacity: 0.9;
     }
 
-    .mosaic-label {
-      position: absolute;
-      left: 14px;
-      bottom: 14px;
-      padding: 6px 12px;
-      border-radius: 100px;
-      background: rgba(11, 12, 14, 0.78);
-      backdrop-filter: blur(8px);
-      color: #f5f4f0;
+    .sheet-col {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sheet-col .sheet-frame {
+      aspect-ratio: auto;
+    }
+
+    /* SIGNATURE DETAIL: CATALOG COLOPHON BAR */
+    .colophon-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 12px 4px;
       font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 600;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
     }
 
-    /* PORTFOLIO / EXHIBITION SECTION */
-    .portfolio-sec {
-      padding: 96px 0 110px;
-      border-bottom: 1px solid var(--line);
+    .colophon-id {
+      color: var(--text-sec);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .sec-top {
+    /* PORTFOLIO EXHIBITION SECTION */
+    .section-block {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 28px;
-      margin-bottom: 44px;
+      gap: 24px;
+      margin-bottom: 32px;
       flex-wrap: wrap;
     }
 
-    .sec-eyebrow {
+    .section-label {
       font-family: var(--mono);
       font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 10px;
+      line-height: 16px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
       display: block;
     }
 
-    .sec-h2 {
-      font-family: var(--display);
-      font-size: clamp(32px, 4.5vw, 62px);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.04;
-    }
-
-    .sec-h2 em {
+    .section-title {
       font-family: var(--serif);
-      font-style: italic;
+      font-size: 36px;
+      line-height: 1.15;
       font-weight: 400;
-      font-size: 1.15em;
-    }
-
-    /* FILTER BAR */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 44px;
-    }
-
-    .filter-btn {
-      padding: 10px 20px;
-      border-radius: 100px;
-      border: 1px solid var(--line);
-      background: var(--bg-alt);
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      transition: all 0.25s var(--ease);
-    }
-
-    .filter-btn:hover {
-      border-color: var(--line-strong);
       color: var(--text);
     }
 
-    .filter-btn.active {
-      background: #c4f042;
-      color: #0b0c0e;
-      border-color: #c4f042;
+    .section-note {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-sec);
+      max-width: 44ch;
     }
 
-    /* ASYMMETRIC BENTO EXHIBITION GRID (8 REAL PROJECTS) */
-    .work-grid {
+    /* FILTER CONTROLS (36px row height, 8px control radius) */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .filter-tab {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--hairline);
+      background-color: var(--card);
+      color: var(--text-sec);
+      font-size: 13px;
+      line-height: 20px;
+      font-weight: 400;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
+    }
+
+    .filter-tab:hover {
+      color: var(--text);
+      background-color: var(--raised);
+    }
+
+    .filter-tab.active {
+      background-color: var(--raised);
+      color: var(--text);
+      border-color: var(--hairline-strong);
+      box-shadow: var(--top-highlight);
+    }
+
+    .filter-tab .tab-count {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filter-tab.active .tab-count {
+      color: var(--accent);
+    }
+
+    /* EXHIBITION GRID (Varied widths: 7:5 and 5:7 rhythm on 12-column grid) */
+    .projects-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 28px;
+      gap: 24px;
     }
 
-    .work-card {
+    .project-card {
       grid-column: span 6;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      overflow: hidden;
+      background-color: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 8px;
       display: flex;
       flex-direction: column;
       cursor: pointer;
-      transition: transform 0.45s var(--ease), border-color 0.35s ease, box-shadow 0.45s var(--ease);
+      transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
     }
 
-    .work-card.featured {
+    .project-card.span-7 {
       grid-column: span 7;
     }
 
-    .work-card.compact {
+    .project-card.span-5 {
       grid-column: span 5;
     }
 
-    .work-card.hidden {
+    .project-card.hidden {
       display: none;
     }
 
-    .work-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--lime);
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+    .project-card:hover {
+      background-color: var(--raised);
+      border-color: var(--hairline-strong);
     }
 
-    .wc-media {
+    /* Inner radius = 16px outer - 8px padding = 8px */
+    .project-thumb {
       position: relative;
-      aspect-ratio: 16 / 10.5;
+      aspect-ratio: 16 / 10;
+      border-radius: 8px;
       overflow: hidden;
-      background: #08090b;
+      background-color: var(--bg-deep);
     }
 
-    .wc-media img.primary-img {
+    .project-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.7s var(--ease), opacity 0.45s ease;
     }
 
-    .wc-media img.secondary-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transform: scale(1.06);
-      transition: opacity 0.45s ease, transform 0.7s var(--ease);
-    }
-
-    .work-card:hover .wc-media img.secondary-img {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    .work-card:hover .wc-media img.primary-img {
-      transform: scale(1.05);
-    }
-
-    .wc-badges {
-      position: absolute;
-      top: 16px;
-      left: 16px;
-      right: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .wc-num {
-      padding: 6px 12px;
-      border-radius: 100px;
-      background: rgba(11, 12, 14, 0.8);
-      backdrop-filter: blur(8px);
-      color: #c4f042;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .wc-count {
-      padding: 6px 12px;
-      border-radius: 100px;
-      background: rgba(11, 12, 14, 0.8);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-family: var(--mono);
-      font-size: 11px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .wc-body {
-      padding: 26px 28px 28px;
+    .project-body {
+      padding: 16px 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -583,931 +532,780 @@
       gap: 16px;
     }
 
-    .wc-cat {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--lime);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .wc-title-row {
+    .project-head {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
+      margin-bottom: 8px;
     }
 
-    .wc-title {
-      font-family: var(--display);
-      font-size: clamp(22px, 2.2vw, 28px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .wc-arrow {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--line-strong);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      flex-shrink: 0;
-      transition: background 0.3s ease, color 0.3s ease, transform 0.3s var(--ease);
-    }
-
-    .work-card:hover .wc-arrow {
-      background: #c4f042;
-      color: #0b0c0e;
-      border-color: #c4f042;
-      transform: rotate(45deg);
-    }
-
-    .wc-desc {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.58;
-    }
-
-    .wc-tools {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line);
-    }
-
-    .wc-tools span {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      background: var(--bg-alt);
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    /* DISCIPLINES & SOFTWARE CRAFT SECTION */
-    .craft-sec {
-      padding: 96px 0 100px;
-      border-bottom: 1px solid var(--line);
-      background: var(--bg-alt);
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin-bottom: 48px;
-    }
-
-    .pillar-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      transition: border-color 0.3s ease, transform 0.3s var(--ease);
-    }
-
-    .pillar-card:hover {
-      border-color: var(--lime);
-      transform: translateY(-4px);
-    }
-
-    .p-idx {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 40px;
-      line-height: 1;
-      color: var(--lime);
-    }
-
-    .pillar-card h3 {
-      font-family: var(--display);
-      font-size: 19px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
-    }
-
-    .pillar-card p {
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    /* SOFTWARE DOCK */
-    .software-dock {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .sd-label h4 {
-      font-family: var(--display);
+    .project-title {
       font-size: 18px;
-      margin-bottom: 4px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text);
     }
 
-    .sd-label p {
-      font-size: 13.5px;
-      color: var(--muted);
+    .project-cat {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
     }
 
-    .sd-badges {
+    .project-desc {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-sec);
+    }
+
+    .project-colophon {
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
     }
 
-    .sw-pill {
+    .colophon-left {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 12.5px;
-      font-weight: 600;
-      transition: border-color 0.25s ease, transform 0.25s var(--ease);
+      color: var(--text-sec);
     }
 
-    .sw-pill:hover {
-      border-color: var(--lime);
-      transform: translateY(-2px);
+    .cat-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: inline-block;
     }
 
-    .sw-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      background: var(--lime);
-    }
-
-    /* ABOUT & CREDENTIALS SECTION */
-    .about-sec {
-      padding: 96px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .about-grid {
+    /* DISCIPLINES & TOOLS TABLE LAYOUT */
+    .practice-grid {
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: 7fr 5fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background-color: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .discipline-rows {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .d-row {
+      display: grid;
+      grid-template-columns: 32px 180px 1fr;
+      align-items: baseline;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .d-row:first-child {
+      border-top: none;
+      padding-top: 4px;
+    }
+
+    .d-row:last-child {
+      padding-bottom: 4px;
+    }
+
+    .d-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+    }
+
+    .d-name {
+      font-size: 15px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .d-detail {
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--text-sec);
+    }
+
+    /* ALIGNED TOOLS TABLE */
+    .tools-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tool-row {
+      height: 40px;
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid var(--hairline);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .tool-row:first-child {
+      border-top: none;
+    }
+
+    .tool-name {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .tool-use {
+      color: var(--text-sec);
+      text-align: right;
+    }
+
+    /* ABOUT & CONTACT SECTION */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
       gap: 48px;
       align-items: start;
     }
 
-    .manifesto-box {
-      padding: 38px;
-      border-radius: 26px;
-      background: var(--card);
-      border: 1px solid var(--line);
-    }
-
-    .manifesto-box h3 {
-      font-family: var(--display);
-      font-size: clamp(24px, 3vw, 34px);
-      line-height: 1.15;
-      margin-bottom: 18px;
-    }
-
-    .manifesto-box p {
-      color: var(--muted);
-      font-size: 15.5px;
+    .about-copy p {
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--text-sec);
       margin-bottom: 16px;
-      line-height: 1.7;
     }
 
-    .cred-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .about-copy p:last-child {
+      margin-bottom: 0;
     }
 
-    .cred-item {
-      padding: 24px 28px;
-      border-radius: 20px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .cred-item strong {
-      font-family: var(--display);
-      font-size: 17px;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .cred-item span {
-      font-size: 14px;
-      color: var(--muted);
-    }
-
-    .cred-tag {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      padding: 6px 12px;
-      border-radius: 100px;
-      background: var(--lime-soft);
-      color: var(--lime);
-      font-weight: 600;
-    }
-
-    /* CONTACT & FOOTER */
-    .contact-sec {
-      padding: 96px 0 60px;
-    }
-
-    .contact-banner {
-      border-radius: 32px;
-      background: linear-gradient(135deg, #151921 0%, #0d0f13 100%);
-      border: 1px solid var(--line-strong);
-      padding: 60px 56px;
-      color: #f5f4f0;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 40px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-banner::after {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      right: -120px;
-      bottom: -160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(196, 240, 66, 0.2), transparent 68%);
-      pointer-events: none;
-    }
-
-    .cb-title {
-      font-family: var(--display);
-      font-size: clamp(30px, 4.4vw, 56px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-
-    .cb-title em {
-      font-family: var(--serif);
-      font-style: italic;
-      font-weight: 400;
-      color: #c4f042;
-      font-size: 1.15em;
-    }
-
-    .cb-sub {
-      color: #9ca3af;
-      font-size: 16px;
-      max-width: 46ch;
-    }
-
-    .cb-links {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .contact-tile {
-      padding: 18px 22px;
+    .contact-list {
+      background-color: var(--card);
+      border: 1px solid var(--hairline);
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
+      padding: 8px 24px;
+    }
+
+    .contact-row {
+      height: 56px;
+      display: grid;
+      grid-template-columns: 24px 140px 1fr 20px;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s var(--ease);
+      border-top: 1px solid var(--hairline);
+      transition: color 150ms var(--ease);
     }
 
-    .contact-tile:hover {
-      border-color: #c4f042;
-      background: rgba(196, 240, 66, 0.08);
-      transform: translateX(6px);
+    .contact-row:first-child {
+      border-top: none;
     }
 
-    .ct-left small {
-      display: block;
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #9ca3af;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+    .contact-row:hover .c-val {
+      color: var(--accent);
     }
 
-    .ct-left strong {
-      font-size: 15.5px;
-      color: #ffffff;
-    }
-
-    .footer-bottom {
-      margin-top: 64px;
-      padding-top: 28px;
-      border-top: 1px solid var(--line);
+    .c-icon {
+      color: var(--text-muted);
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--faint);
+    }
+
+    .c-label {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
+    }
+
+    .c-val {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 150ms var(--ease);
+    }
+
+    .c-arr {
+      color: var(--text-muted);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 32px 0 48px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
-      gap: 12px;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-muted);
     }
 
-    /* FULL-SCREEN EXHIBITION LIGHTBOX MODAL (FOR ALL 80+ REAL IMAGES & VIDEOS) */
-    .ex-modal {
+    .footer-inner a {
+      color: var(--text-sec);
+      transition: color 150ms var(--ease);
+    }
+
+    .footer-inner a:hover {
+      color: var(--text);
+    }
+
+    /* EXHIBITION MODAL SHEET */
+    .modal-sheet {
       position: fixed;
       inset: 0;
-      z-index: 600;
-      background: rgba(9, 10, 12, 0.96);
-      backdrop-filter: blur(16px);
+      z-index: 500;
+      background-color: var(--bg);
       overflow-y: auto;
       opacity: 0;
       pointer-events: none;
-      transform: translateY(24px);
-      transition: opacity 0.35s ease, transform 0.45s var(--ease);
-      color: #f5f4f0;
+      transform: translateY(12px);
+      transition: opacity 220ms var(--ease), transform 320ms var(--ease);
     }
 
-    .ex-modal.open {
+    .modal-sheet.open {
       opacity: 1;
       pointer-events: auto;
       transform: translateY(0);
     }
 
-    .ex-topbar {
+    .modal-bar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 12, 14, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 16px 32px;
+      z-index: 10;
+      height: 60px;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .modal-bar-inner {
+      max-width: 1240px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .ex-topbar-title {
+    .modal-meta {
       font-family: var(--mono);
       font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: #c4f042;
+      line-height: 16px;
+      color: var(--text-sec);
     }
 
-    .ex-close-btn {
-      padding: 10px 22px;
-      border-radius: 100px;
-      background: #c4f042;
-      color: #0b0c0e;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .ex-content {
+    .modal-body {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 56px 32px 90px;
+      padding: 48px 32px 80px;
     }
 
-    .ex-header {
-      margin-bottom: 44px;
-      max-width: 840px;
+    .modal-header {
+      max-width: 720px;
+      margin-bottom: 40px;
     }
 
-    .ex-header .cat {
+    .modal-cat {
       font-family: var(--mono);
       font-size: 12px;
-      color: #c4f042;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
+      line-height: 16px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
       display: block;
     }
 
-    .ex-header h2 {
-      font-family: var(--display);
-      font-size: clamp(32px, 5vw, 60px);
-      font-weight: 800;
-      line-height: 1.05;
-      margin-bottom: 18px;
+    .modal-title {
+      font-family: var(--serif);
+      font-size: 36px;
+      line-height: 1.15;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 16px;
     }
 
-    .ex-header p {
-      font-size: 16.5px;
-      color: #cbd5e1;
-      line-height: 1.7;
+    .modal-desc {
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--text-sec);
     }
 
-    .ex-stories {
+    .modal-notes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 16px;
       margin-top: 24px;
     }
 
-    .story-box {
+    .note-card {
+      background-color: var(--card);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
       padding: 20px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .story-box h4 {
-      font-family: var(--display);
-      font-size: 15px;
-      color: #c4f042;
+    .note-card h4 {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--text);
       margin-bottom: 8px;
     }
 
-    .story-box p {
-      font-size: 13.5px;
-      color: #9ca3af;
-      line-height: 1.6;
+    .note-card p {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--text-sec);
     }
 
-    .ex-videos {
+    .modal-videos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-      gap: 20px;
-      margin-bottom: 32px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
     }
 
-    .video-frame {
+    .video-box {
       aspect-ratio: 16 / 9;
-      width: 100%;
-      border-radius: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: #000000;
+      border: 1px solid var(--hairline);
+      background-color: var(--bg-deep);
     }
 
-    .video-frame iframe {
+    .video-box iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
 
-    .ex-gallery {
+    .modal-gallery {
       columns: 2;
-      column-gap: 20px;
+      column-gap: 16px;
     }
 
-    .ex-gallery figure {
+    .modal-gallery figure {
       break-inside: avoid;
-      margin-bottom: 20px;
-      border-radius: 16px;
+      margin-bottom: 16px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: #14161b;
+      border: 1px solid var(--hairline);
+      background-color: var(--card);
     }
 
-    .ex-gallery img {
+    .modal-gallery img {
       width: 100%;
       height: auto;
-      display: block;
     }
 
-    .ex-nav-footer {
+    .modal-footer-nav {
       margin-top: 48px;
-      padding-top: 28px;
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
     }
 
-    /* RESPONSIVE */
-    @media (max-width: 1060px) {
-      .swiss-grid {
-        grid-template-columns: 1fr auto;
-      }
-      .sg-cell.hide-md {
-        display: none;
-      }
-      .hero-layout,
-      .about-grid,
-      .contact-banner {
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .practice-grid,
+      .contact-grid {
         grid-template-columns: 1fr;
       }
-      .pillars-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .work-card,
-      .work-card.featured,
-      .work-card.compact {
+      .project-card,
+      .project-card.span-7,
+      .project-card.span-5 {
         grid-column: span 6;
+      }
+      .modal-notes {
+        grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 740px) {
-      .container {
-        padding: 0 18px;
+    @media (max-width: 720px) {
+      .container,
+      .header-inner,
+      .modal-bar-inner,
+      .modal-body {
+        padding-left: 24px;
+        padding-right: 24px;
       }
-      .work-card,
-      .work-card.featured,
-      .work-card.compact {
+      .nav-bar {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0;
+      }
+      .hero-h1 {
+        font-size: 40px;
+      }
+      .hero-sheet-grid {
+        grid-template-columns: 1fr;
+      }
+      .project-card,
+      .project-card.span-7,
+      .project-card.span-5 {
         grid-column: span 12;
       }
-      .pillars-grid {
+      .d-row {
+        grid-template-columns: 28px 1fr;
+      }
+      .d-detail {
+        grid-column: 2;
+      }
+      .contact-row {
+        grid-template-columns: 24px 1fr 20px;
+      }
+      .c-label {
+        display: none;
+      }
+      .modal-videos {
         grid-template-columns: 1fr;
       }
-      .hero-mosaic {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto;
-      }
-      .ex-gallery {
+      .modal-gallery {
         columns: 1;
-      }
-      .contact-banner {
-        padding: 36px 24px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Magnetic Cursor Badge -->
-  <div id="cursor-badge" aria-hidden="true">GALERİYİ AÇ ↗</div>
+  <!-- QUIET TOP BAR (60px) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="wordmark">
+        <span class="wordmark-glyph"></span>
+        <span>Beyzanur Şengezer</span>
+      </a>
 
-  <!-- SWISS STUDIO TOP GRID HEADER -->
-  <header class="swiss-header">
-    <div class="swiss-grid">
-      <div class="sg-cell">
-        <a href="#" class="brand-mark">
-          <span class="brand-sq"></span>
-          <span>BEYZANUR ŞENGEZER</span>
+      <nav class="nav-bar" aria-label="Ana menü">
+        <a href="#calismalar" class="nav-item">Seçili çalışmalar</a>
+        <a href="#uzmanlik" class="nav-item">Uzmanlık ve araçlar</a>
+        <a href="#iletisim" class="nav-item">Hakkımda ve iletişim</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn-nav" id="themeToggle" type="button" aria-label="Temayı değiştir">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span id="themeLabel">Açık tema</span>
+        </button>
+        <a href="mailto:beyzazngz@gmail.com" class="btn-nav">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>E-posta</span>
         </a>
-      </div>
-
-      <div class="sg-cell hide-md">
-        <span style="color: var(--muted);">DİSİPLİN //</span>
-        <span>GRAFİK TASARIM &amp; 3D GÖRSEL SANATLAR</span>
-      </div>
-
-      <div class="sg-cell hide-md">
-        <span class="pulse-dot"></span>
-        <span>İSTANBUL · PROJELERE AÇIK</span>
-      </div>
-
-      <div class="sg-cell">
-        <nav class="header-nav">
-          <a href="#portfolyo">Portfolyo (08)</a>
-          <a href="#disiplinler">Uzmanlık</a>
-          <a href="#iletisim">İletişim</a>
-        </nav>
-        <button class="theme-btn" id="themeBtn" type="button">AÇIK / KOYU</button>
       </div>
     </div>
   </header>
 
-  <!-- HERO SECTION -->
+  <!-- HERO: ASYMMETRIC SPLIT WITH REAL ARTWORK CATALOG SHEET -->
   <section class="hero">
     <div class="container">
-      <div class="hero-layout">
+      <div class="hero-grid">
         <div>
-          <div class="hero-kicker">
-            <span>✦</span>
-            <span>GRAFİK TASARIM UZMANI &amp; 3D VISUAL ARTIST</span>
+          <div class="hero-meta">
+            <span class="status-dot"></span>
+            <span>Grafik tasarım uzmanı · İstanbul</span>
           </div>
 
-          <h1 class="hero-title">
-            Marka Kimliği, <em>3D Evrenler</em> ve Görsel Hikayeler.
+          <h1 class="hero-h1">
+            Marka kimliği, basılı yayın ve 3D sahne tasarımı
           </h1>
 
-          <p class="hero-bio">
-            Merhaba, ben <strong>Beyzanur Şengezer</strong>. Kurumsal kimlik sistemlerinden (<em>MURA Coffee</em>, <em>NeoWare</em>, <em>GYV</em>) <strong>Blender</strong> ile kurgulanan sürreal 3D animasyonlara, editoryal dergi/kitap tasarımlarından dijital illüstrasyonlara uzanan çok disiplinli görsel dünyalar tasarlıyorum.
+          <p class="hero-sub">
+            Kahve ve teknoloji markaları için kurumsal kimlik sistemleri, dergi ve kitap mizanpajları, Blender ile modellenen 3D animasyonlar ve dijital kampanya görselleri üretiyorum.
           </p>
 
-          <div class="discipline-pills">
-            <span>Kurumsal Kimlik &amp; Logo</span>
-            <span>3D Modelleme &amp; Blender</span>
-            <span>Dergi &amp; Editoryal</span>
-            <span>Poster &amp; Afiş</span>
-            <span>Dijital İllüstrasyon</span>
-            <span>Sosyal Medya &amp; Web UI</span>
-          </div>
-
-          <div class="hero-ctas">
-            <a href="#portfolyo" class="btn-lime">
-              <span>TÜM PROJELERİ KEŞFET (08)</span>
-              <span>↓</span>
+          <div class="hero-actions">
+            <a href="#calismalar" class="btn-primary">
+              <span>Çalışmaları incele</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M19 12l-7 7-7-7"></path>
+              </svg>
             </a>
-            <a href="#iletisim" class="btn-outline">
-              <span>İLETİŞİME GEÇ</span>
-              <span>↗</span>
+            <a href="#iletisim" class="btn-secondary">
+              <span>İletişim bilgileri</span>
             </a>
           </div>
         </div>
 
-        <!-- Sağ: Beyzanur'un Gerçek İşlerinden 4'lü İnteraktif Mozaik -->
-        <div class="hero-mosaic">
-          <div class="mosaic-item open-project" data-id="0" data-cursor="MURA COFFEE ↗">
-            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/1742f8f0-528b-4a0a-b97b-af3e62fc0a78_rw_1920.jpg?h=0dc6b573f50df7de1d9e659a21d2feeb" alt="MURA Coffee Marka Kimliği" />
-            <span class="mosaic-label">01 · MURA COFFEE</span>
+        <!-- THE MOMENT: REAL WORK CATALOG PREVIEW SHEET -->
+        <div class="hero-sheet">
+          <div class="hero-sheet-grid">
+            <div class="sheet-frame open-project" data-id="0" role="button" tabindex="0" aria-label="MURA Coffee projesini aç">
+              <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/1742f8f0-528b-4a0a-b97b-af3e62fc0a78_rw_1920.jpg?h=0dc6b573f50df7de1d9e659a21d2feeb" alt="MURA Coffee vitrin ve marka tasarımı" />
+            </div>
+            <div class="sheet-col">
+              <div class="sheet-frame open-project" data-id="1" role="button" tabindex="0" aria-label="NeoWare projesini aç">
+                <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/bad4212f-cace-415e-9481-12e72135c7e5_rw_1920.jpg?h=1467a8db8d6fdf62b687d4e23ac8fe20" alt="NeoWare kurumsal kimlik kartvizit tasarımı" />
+              </div>
+              <div class="sheet-frame open-project" data-id="3" role="button" tabindex="0" aria-label="3D Blender projesini aç">
+                <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/a31448c9-e108-4dd3-a45d-5ed09452cddf_rw_1920.png?h=25e6631b9de2e1784612efb2ecebc5b4" alt="Blender 3D karakter ve atmosfer sahnesi" />
+              </div>
+            </div>
           </div>
-
-          <div class="mosaic-item open-project" data-id="1" data-cursor="NEOWARE ↗">
-            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/bad4212f-cace-415e-9481-12e72135c7e5_rw_1920.jpg?h=1467a8db8d6fdf62b687d4e23ac8fe20" alt="NeoWare Kurumsal Kimlik" />
-            <span class="mosaic-label">02 · NEOWARE</span>
-          </div>
-
-          <div class="mosaic-item open-project" data-id="3" data-cursor="3D & BLENDER ↗">
-            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/a31448c9-e108-4dd3-a45d-5ed09452cddf_rw_1920.png?h=25e6631b9de2e1784612efb2ecebc5b4" alt="3D Blender Sahne Tasarımı" />
-            <span class="mosaic-label">04 · 3D &amp; ANİMASYON</span>
+          <div class="colophon-bar">
+            <span class="colophon-id">
+              <span class="cat-dot"></span>
+              <span>Seçili katalog: MURA Coffee, NeoWare, Blender 3D</span>
+            </span>
+            <span>8 proje · 87 görsel · 8 video</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PORTFOLYO SEÇKİSİ (8 GERÇEK PROJE & FİLTRELEME) -->
-  <section id="portfolyo" class="portfolio-sec">
+  <!-- PORTFOLIO EXHIBITION (8 REAL PROJECTS) -->
+  <section id="calismalar" class="section-block">
     <div class="container">
-      <div class="sec-top">
+      <div class="section-head">
         <div>
-          <span class="sec-eyebrow">SEÇİLİ ÇALIŞMALAR // ARCHIVE</span>
-          <h2 class="sec-h2">Portfolyo <em>Seçkisi</em></h2>
+          <span class="section-label">Arşiv · 2023–2026</span>
+          <h2 class="section-title">Seçili çalışmalar</h2>
         </div>
-        <p style="color: var(--muted); max-width: 42ch; font-size: 15px;">
-          Herhangi bir projeye tıklayarak yüksek çözünürlüklü tam galeriyi, proje hikayesini ve animasyon videolarını inceleyebilirsiniz.
+        <p class="section-note">
+          Proje kartlarına tıklayarak tam boy görselleri, üretim notlarını ve 3D animasyon kayıtlarını açabilirsiniz.
         </p>
       </div>
 
-      <!-- Kategori Filtresi -->
-      <div class="filter-bar">
-        <button class="filter-btn active" data-filter="all" type="button">TÜMÜ (08)</button>
-        <button class="filter-btn" data-filter="branding" type="button">MARKA &amp; KURUMSAL KİMLİK (03)</button>
-        <button class="filter-btn" data-filter="3d" type="button">3D &amp; MOTION (01)</button>
-        <button class="filter-btn" data-filter="editorial" type="button">DERGİ &amp; POSTER (02)</button>
-        <button class="filter-btn" data-filter="digital" type="button">İLLÜSTRASYON &amp; DİJİTAL (02)</button>
+      <!-- Quiet Filter Controls -->
+      <div class="filter-row" role="tablist" aria-label="Proje kategorileri">
+        <button class="filter-tab active" data-filter="all" type="button">
+          <span>Tüm işler</span>
+          <span class="tab-count">8</span>
+        </button>
+        <button class="filter-tab" data-filter="branding" type="button">
+          <span>Marka ve kurumsal kimlik</span>
+          <span class="tab-count">3</span>
+        </button>
+        <button class="filter-tab" data-filter="3d" type="button">
+          <span>3D ve animasyon</span>
+          <span class="tab-count">1</span>
+        </button>
+        <button class="filter-tab" data-filter="editorial" type="button">
+          <span>Yayın ve afiş</span>
+          <span class="tab-count">2</span>
+        </button>
+        <button class="filter-tab" data-filter="digital" type="button">
+          <span>İllüstrasyon ve dijital</span>
+          <span class="tab-count">2</span>
+        </button>
       </div>
 
-      <!-- 8 Gerçek Proje Kartı -->
-      <div class="work-grid" id="workGrid">
+      <!-- 8 Projects in 7:5 / 5:7 Alternating Grid -->
+      <div class="projects-grid">
 
-        <!-- 01: MURA -->
-        <article class="work-card featured open-project" data-id="0" data-cat="branding" data-cursor="MURA (14 GÖRSEL) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">01 // BRANDING</span>
-              <span class="wc-count">14 GÖRSEL</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/1742f8f0-528b-4a0a-b97b-af3e62fc0a78_rw_1920.jpg?h=0dc6b573f50df7de1d9e659a21d2feeb" alt="MURA Coffee" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/39f30b64-6979-46ce-b80c-5ffe91c335ec_rw_1920.jpg?h=ade0d8e80f9e9d5df35c2da5b86eb97a" alt="MURA Coffee Detay" loading="lazy" />
+        <!-- Kat. 1: MURA -->
+        <article class="project-card span-7 open-project" data-id="0" data-cat="branding" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/1742f8f0-528b-4a0a-b97b-af3e62fc0a78_rw_1920.jpg?h=0dc6b573f50df7de1d9e659a21d2feeb" alt="MURA Coffee" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Marka Kimliği · Ambalaj &amp; Açıkhava Afiş</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">MURA Coffee</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">MURA Coffee</h3>
+                <span class="project-cat">Marka kimliği ve ambalaj</span>
               </div>
-              <p class="wc-desc">
-                "breathe ✦ sip ✦ repeat" mottosuyla tasarlanan yeni nesil kahve markası için logo, vitrin posterleri, ambalaj sistemi ve mekan içi görsel iletişim dili.
+              <p class="project-desc">
+                Yeni nesil kahve markası için logo sistemi, mağaza vitrin afişleri, soğuk ve sıcak içecek bardak ambalajları ile menü tasarımları.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Adobe Illustrator</span>
-              <span>Adobe Photoshop</span>
-              <span>Ambalaj &amp; Mockup</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 1 — 14 görsel</span>
+              <span>Illustrator, Photoshop</span>
             </div>
           </div>
         </article>
 
-        <!-- 02: NeoWare -->
-        <article class="work-card compact open-project" data-id="1" data-cat="branding" data-cursor="NEOWARE (13 GÖRSEL) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">02 // IDENTITY</span>
-              <span class="wc-count">13 GÖRSEL</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/bad4212f-cace-415e-9481-12e72135c7e5_rw_1920.jpg?h=1467a8db8d6fdf62b687d4e23ac8fe20" alt="NeoWare Kurumsal Kimlik" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/3f94db30-f1d5-4f60-a7f3-b5151b225665_rw_3840.jpg?h=c2a88abeb01e6de6da640b8d28f2d7a7" alt="NeoWare Uygulama" loading="lazy" />
+        <!-- Kat. 2: NeoWare -->
+        <article class="project-card span-5 open-project" data-id="1" data-cat="branding" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/bad4212f-cace-415e-9481-12e72135c7e5_rw_1920.jpg?h=1467a8db8d6fdf62b687d4e23ac8fe20" alt="NeoWare Kurumsal Kimlik" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Kurumsal Kimlik · Teknoloji</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">NeoWare</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">NeoWare</h3>
+                <span class="project-cat">Kurumsal kimlik</span>
               </div>
-              <p class="wc-desc">
-                Teknoloji odaklı NeoWare markası için dinamik amblem, yüksek kontrastlı neon-lime kurumsal renk sistemi, kartvizit, kırtasiye ve açıkhava uygulamaları.
+              <p class="project-desc">
+                Teknoloji markası için geometrik amblem, kartvizit, antetli kağıt, kurumsal kırtasiye ve açıkhava reklam uygulamaları.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Adobe Illustrator</span>
-              <span>Adobe Photoshop</span>
-              <span>Kurumsal Kimlik Rehberi</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 2 — 13 görsel</span>
+              <span>Illustrator, Photoshop</span>
             </div>
           </div>
         </article>
 
-        <!-- 03: KURUMSAL KİMLİK (GYV & Nar Yayınları) -->
-        <article class="work-card compact open-project" data-id="2" data-cat="branding" data-cursor="GYV & NAR YAYINLARI ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">03 // CORPORATE</span>
-              <span class="wc-count">10 GÖRSEL + VİDEO</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/3925dc47-03de-4d11-b65a-37b0519111b4_rw_3840.png?h=52ec4ad536214f2b7f2be8a45a86797a" alt="GYV Kurumsal Kimlik" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/41b386e8-507f-40dd-ad18-41f910ebe12d_rw_3840.png?h=e5f75ed1b8a9a646fa8ca624ea166874" alt="GYV Broşür Tasarımı" loading="lazy" />
+        <!-- Kat. 3: GYV & Nar Yayınları -->
+        <article class="project-card span-5 open-project" data-id="2" data-cat="branding" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/3925dc47-03de-4d11-b65a-37b0519111b4_rw_3840.png?h=52ec4ad536214f2b7f2be8a45a86797a" alt="GYV ve Nar Yayınları Kurumsal Kimlik" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Marka Kurgusu · Broşür &amp; Basılı Materyal</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">GYV &amp; Nar Yayınları Kimlik</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">GYV ve Nar Yayınları</h3>
+                <span class="project-cat">Logo ve basılı materyal</span>
               </div>
-              <p class="wc-desc">
-                "Geleceğine Yön Ver (GYV)" projesi için Router metaforundan doğan logo, yaka kartlığı ve broşür tasarımı ile Nar Yayınları kurumsal kimlik seti.
+              <p class="project-desc">
+                Geleceğine Yön Ver (GYV) gençlik projesi için router metaforlu logo, yaka kartlığı ve üç kırımlı broşür ile Nar Yayınları kurumsal kimlik seti.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Illustrator</span>
-              <span>InDesign</span>
-              <span>Marka Konsepti</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 3 — 10 görsel, 1 video</span>
+              <span>Illustrator, InDesign</span>
             </div>
           </div>
         </article>
 
-        <!-- 04: 3D & ANİMASYON -->
-        <article class="work-card featured open-project" data-id="3" data-cat="3d" data-cursor="3D & VİDEO (7 VİDEO + 7 RENDER) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">04 // 3D &amp; MOTION</span>
-              <span class="wc-count">7 VİDEO · 7 RENDER</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/19ef5c17-8c24-4d62-a888-fe1e5c7e285f_rwc_84x99x1556x877x1556.png?h=86d019432eef156f1ffa5627999a8e1c" alt="3D Blender Projeleri" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/f098ab67-b949-442f-8589-279a15b2faf9_rw_1920.png?h=7b040c2c6f0ebe970d8c2dc3cde22db4" alt="3D Keman Serisi" loading="lazy" />
+        <!-- Kat. 4: 3D & Animasyon -->
+        <article class="project-card span-7 open-project" data-id="3" data-cat="3d" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/19ef5c17-8c24-4d62-a888-fe1e5c7e285f_rwc_84x99x1556x877x1556.png?h=86d019432eef156f1ffa5627999a8e1c" alt="3D Modelleme ve Animasyon" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">3D Modelleme · Animasyon · Görsel Hikaye</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">3D Dünyalar &amp; Animasyon Serisi</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">3D Sahne ve Animasyon Serisi</h3>
+                <span class="project-cat">3D modelleme ve kurgu</span>
               </div>
-              <p class="wc-desc">
-                Termal Kamera, Sürreal Sabun ("It's just a soap"), Glitching TV, Samurai Witch ve Ormanda Keman Çalan Karakterin İçsel Yolculuğu 3D animasyon ve sahne tasarımları.
+              <p class="project-desc">
+                Termal Kamera, Sürreal Sabun, Glitching TV, Samurai Witch ve Ormanda Keman Çalan Karakterin İçsel Yolculuğu 3D animasyon ve sahnelemeleri.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Blender 3D</span>
-              <span>After Effects</span>
-              <span>Premiere Pro</span>
-              <span>Photoshop</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 4 — 7 video, 7 render</span>
+              <span>Blender, After Effects, Premiere Pro</span>
             </div>
           </div>
         </article>
 
-        <!-- 05: DERGİ & EDİTORYAL -->
-        <article class="work-card featured open-project" data-id="4" data-cat="editorial" data-cursor="DERGİ & KİTAP (9 GÖRSEL) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">05 // EDITORIAL</span>
-              <span class="wc-count">9 GÖRSEL</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/10089204-674e-488b-984e-840547c532b6_rw_3840.png?h=193631f19490e5cb2f5ef63c05f420ed" alt="Dergi Tasarımı" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/b8822ae8-cb5e-42be-8c4d-29038fdb2a99_rw_3840.png?h=36ff7886930193c7dac6423a75c98904" alt="Akbank Etkinlik Takvimi" loading="lazy" />
+        <!-- Kat. 5: Dergi ve Yayın -->
+        <article class="project-card span-7 open-project" data-id="4" data-cat="editorial" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/10089204-674e-488b-984e-840547c532b6_rw_3840.png?h=193631f19490e5cb2f5ef63c05f420ed" alt="Dergi ve Yayın Tasarımı" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Dergi Mizanpajı · Kitap Kapağı · Etkinlik Takvimi</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">Dergi, Yayın &amp; Basın İlanı</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">Dergi, Kitap Kapağı ve Takvim</h3>
+                <span class="project-cat">Editoryal mizanpaj</span>
               </div>
-              <p class="wc-desc">
-                Dergi kapağı ve iç sayfa mizanpajları, basın ilanı, Nar Yayınları Çocuk Kitabı Kapağı ve Akbank Mayıs Ayı Etkinlik Takvimi tasarımları.
+              <p class="project-desc">
+                Dergi kapağı, iç sayfa mizanpajları ve basın ilanı; Nar Yayınları çocuk kitabı kapağı ve Akbank Mayıs ayı etkinlik takvimi tasarımları.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Adobe InDesign</span>
-              <span>Adobe Photoshop</span>
-              <span>Tipografi &amp; Mizanpaj</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 5 — 9 görsel</span>
+              <span>InDesign, Photoshop</span>
             </div>
           </div>
         </article>
 
-        <!-- 06: POSTER -->
-        <article class="work-card compact open-project" data-id="5" data-cat="editorial" data-cursor="POSTER SERİSİ (6 GÖRSEL) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">06 // POSTER ART</span>
-              <span class="wc-count">6 GÖRSEL</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/b3f3932b-3f4d-404c-a59d-6b09e0797d8c_carw_16x9x5120.png?h=569bc2a8087d20f1692c64d8cee89774" alt="Poster Tasarımı" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/e1d8ff42-e5b6-4e6b-85ef-3bf577846e66_rw_3840.png?h=09dd558e3af4e4a67a959b1d9f041a7b" alt="Blender Poster" loading="lazy" />
+        <!-- Kat. 6: Poster -->
+        <article class="project-card span-5 open-project" data-id="5" data-cat="editorial" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/b3f3932b-3f4d-404c-a59d-6b09e0797d8c_carw_16x9x5120.png?h=569bc2a8087d20f1692c64d8cee89774" alt="Poster Tasarımı" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Afiş Tasarımı · Görsel Manipülasyon</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">Deneysel Poster Serisi</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">Afiş ve Görsel Manipülasyon</h3>
+                <span class="project-cat">Afiş tasarımı</span>
               </div>
-              <p class="wc-desc">
-                Photoshop manipülasyon teknikleri ile Blender 3D ve Premiere Pro'nun birleştirildiği yüksek kontrastlı kavramsal poster çalışmaları.
+              <p class="project-desc">
+                Photoshop görüntü manipülasyonu ile Blender 3D render ve Premiere Pro renk kurgusunun birleştirildiği kavramsal poster serisi.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Adobe Photoshop</span>
-              <span>Blender</span>
-              <span>Premiere Pro</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 6 — 6 görsel</span>
+              <span>Photoshop, Blender, Premiere Pro</span>
             </div>
           </div>
         </article>
 
-        <!-- 07: İLLÜSTRASYON -->
-        <article class="work-card compact open-project" data-id="6" data-cat="digital" data-cursor="İLLÜSTRASYON (10 GÖRSEL) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">07 // ILLUSTRATION</span>
-              <span class="wc-count">10 GÖRSEL</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/87e8a814-acaf-41bd-8249-8e061873ce30_carw_16x9x5120.png?h=9bc77cc14abc05e46f4bc9bfa42c3c6c" alt="Dijital İllüstrasyon" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/b9b988be-360d-456c-8aed-29bfd745c309_rw_3840.png?h=ce6878a3a55a7866de0ee21286ca5b62" alt="İllüstrasyon Detay" loading="lazy" />
+        <!-- Kat. 7: İllüstrasyon -->
+        <article class="project-card span-5 open-project" data-id="6" data-cat="digital" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/87e8a814-acaf-41bd-8249-8e061873ce30_carw_16x9x5120.png?h=9bc77cc14abc05e46f4bc9bfa42c3c6c" alt="Dijital İllüstrasyon" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Dijital Çizim · Vektörel &amp; Karakter Sanatı</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">İllüstrasyon Koleksiyonu</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">Dijital İllüstrasyon Seçkisi</h3>
+                <span class="project-cat">İllüstrasyon</span>
               </div>
-              <p class="wc-desc">
-                Canlı renk kontrastları, özgün karakter formları ve atmosferik sahnelerden oluşan 10 eserlik dijital illüstrasyon seçkisi.
+              <p class="project-desc">
+                Karakter tasarımı, doku çalışmaları ve kavramsal kompozisyonlardan oluşan 10 parçalık dijital çizim koleksiyonu.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Adobe Illustrator</span>
-              <span>Adobe Photoshop</span>
-              <span>Dijital Boyama</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 7 — 10 görsel</span>
+              <span>Illustrator, Photoshop</span>
             </div>
           </div>
         </article>
 
-        <!-- 08: SOSYAL MEDYA & WEB TASARIMI -->
-        <article class="work-card featured open-project" data-id="7" data-cat="digital" data-cursor="SOSYAL MEDYA & WEB (18 GÖRSEL) ↗">
-          <div class="wc-media">
-            <div class="wc-badges">
-              <span class="wc-num">08 // DIGITAL &amp; WEB UI</span>
-              <span class="wc-count">18 GÖRSEL</span>
-            </div>
-            <img class="primary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/a6bef9b2-e6fe-40ac-b4bc-e4a2c648b1f0_carw_16x9x5120.png?h=81d9dc706476e7d3ddd78d05710a99d5" alt="Sosyal Medya ve Web Tasarımı" loading="lazy" />
-            <img class="secondary-img" src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/11af6bdb-6842-4bb2-be69-af4ed67913f1_rw_1920.jpg?h=a83ed8ee25d87a76840bcabd91ab2380" alt="Sosyal Medya Kampanyası" loading="lazy" />
+        <!-- Kat. 8: Sosyal Medya & Web -->
+        <article class="project-card span-7 open-project" data-id="7" data-cat="digital" tabindex="0" role="button">
+          <div class="project-thumb">
+            <img src="https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/a6bef9b2-e6fe-40ac-b4bc-e4a2c648b1f0_carw_16x9x5120.png?h=81d9dc706476e7d3ddd78d05710a99d5" alt="Sosyal Medya ve Web Tasarımı" loading="lazy" />
           </div>
-          <div class="wc-body">
+          <div class="project-body">
             <div>
-              <span class="wc-cat">Sosyal Medya Kreatifleri · Metahuman Web UI</span>
-              <div class="wc-title-row">
-                <h3 class="wc-title">Sosyal Medya &amp; Web Arayüzleri</h3>
-                <span class="wc-arrow">↗</span>
+              <div class="project-head">
+                <h3 class="project-title">Sosyal Medya ve Web Arayüzü</h3>
+                <span class="project-cat">Dijital kampanya ve UI</span>
               </div>
-              <p class="wc-desc">
-                Markalar için yüksek etkileşimli sosyal medya kampanya kurguları, Instagram post/story serileri ve Metahuman Web Sitesi arayüz tasarımı.
+              <p class="project-desc">
+                Kozmetik ve kurumsal markalar için sosyal medya içerik kurguları, kampanya görselleri ve Metahuman web sitesi arayüz tasarımı.
               </p>
             </div>
-            <div class="wc-tools">
-              <span>Photoshop</span>
-              <span>Illustrator</span>
-              <span>Figma / Web UI</span>
+            <div class="project-colophon">
+              <span class="colophon-left"><span class="cat-dot"></span>Kat. 8 — 18 görsel</span>
+              <span>Photoshop, Illustrator, Figma</span>
             </div>
           </div>
         </article>
@@ -1516,198 +1314,221 @@
     </div>
   </section>
 
-  <!-- UZMANLIK ALANLARI & YAZILIM YETKİNLİKLERİ -->
-  <section id="disiplinler" class="craft-sec">
+  <!-- DISCIPLINES & TOOLS (ALIGNED COLUMNS) -->
+  <section id="uzmanlik" class="section-block">
     <div class="container">
-      <div class="sec-top">
+      <div class="section-head">
         <div>
-          <span class="sec-eyebrow">YETKİNLİK &amp; ARAÇLAR // CRAFT</span>
-          <h2 class="sec-h2">Tasarım <em>Disiplinleri</em></h2>
+          <span class="section-label">Üretim pratiği</span>
+          <h2 class="section-title">Uzmanlık ve araçlar</h2>
         </div>
       </div>
 
-      <div class="pillars-grid">
-        <article class="pillar-card">
-          <span class="p-idx">01</span>
-          <div>
-            <h3>Marka &amp; Kurumsal Kimlik</h3>
-            <p>Logo sistemleri, renk ve tipografi kurgusu, kurumsal kırtasiye, ambalaj, broşür ve açıkhava reklam uygulamaları.</p>
+      <div class="practice-grid">
+        <div class="panel-card">
+          <h3 class="panel-title">Çalışma alanları</h3>
+          <div class="discipline-rows">
+            <div class="d-row">
+              <span class="d-num">1</span>
+              <span class="d-name">Marka ve kimlik</span>
+              <span class="d-detail">Logo tasarımı, kurumsal kimlik rehberi, kartvizit, broşür, ambalaj ve vitrin uygulamaları</span>
+            </div>
+            <div class="d-row">
+              <span class="d-num">2</span>
+              <span class="d-name">3D ve animasyon</span>
+              <span class="d-detail">Blender ile sahne, obje ve karakter modelleme; ışıklandırma, render ve video post-prodüksiyon</span>
+            </div>
+            <div class="d-row">
+              <span class="d-num">3</span>
+              <span class="d-name">Editoryal yayın</span>
+              <span class="d-detail">Dergi kapağı ve çok sayfalı mizanpaj, çocuk kitabı kapağı, etkinlik takvimi ve basın ilanları</span>
+            </div>
+            <div class="d-row">
+              <span class="d-num">4</span>
+              <span class="d-name">Dijital ve arayüz</span>
+              <span class="d-detail">Sosyal medya kampanya serileri, dijital illüstrasyon ve web arayüz (UI) tasarımı</span>
+            </div>
           </div>
-        </article>
-
-        <article class="pillar-card">
-          <span class="p-idx">02</span>
-          <div>
-            <h3>3D Modelleme &amp; Motion</h3>
-            <p>Blender ile 3 boyutlu sahne, ürün ve karakter modelleme; After Effects ve Premiere Pro ile atmosferik animasyon ve kurgu.</p>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <span class="p-idx">03</span>
-          <div>
-            <h3>Editoryal &amp; Afiş Tasarımı</h3>
-            <p>Dergi kapağı ve çok sayfalı mizanpaj, çocuk kitabı kapağı, kültür-sanat etkinlik takvimleri ve kavramsal posterler.</p>
-          </div>
-        </article>
-
-        <article class="pillar-card">
-          <span class="p-idx">04</span>
-          <div>
-            <h3>Sosyal Medya &amp; Web UI</h3>
-            <p>Dijital kampanya görselleri, marka sosyal medya ızgara (grid) sistemleri, dijital illüstrasyon ve modern web arayüzleri.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="software-dock">
-        <div class="sd-label">
-          <h4>Kullandığım Yazılım &amp; Araçlar</h4>
-          <p>Fikirden son ürüne kadar aktif kullandığım üretim seti</p>
         </div>
-        <div class="sd-badges">
-          <span class="sw-pill"><i class="sw-dot"></i>Adobe Photoshop</span>
-          <span class="sw-pill"><i class="sw-dot"></i>Adobe Illustrator</span>
-          <span class="sw-pill"><i class="sw-dot"></i>Blender 3D</span>
-          <span class="sw-pill"><i class="sw-dot"></i>Adobe After Effects</span>
-          <span class="sw-pill"><i class="sw-dot"></i>Adobe Premiere Pro</span>
-          <span class="sw-pill"><i class="sw-dot"></i>Adobe InDesign</span>
-          <span class="sw-pill"><i class="sw-dot"></i>Figma / Web UI</span>
+
+        <div class="panel-card">
+          <h3 class="panel-title">Kullanılan yazılımlar</h3>
+          <div class="tools-list">
+            <div class="tool-row">
+              <span class="tool-name">Adobe Photoshop</span>
+              <span class="tool-use">Manipülasyon, afiş, mockup</span>
+            </div>
+            <div class="tool-row">
+              <span class="tool-name">Adobe Illustrator</span>
+              <span class="tool-use">Logo, vektörel illüstrasyon, kimlik</span>
+            </div>
+            <div class="tool-row">
+              <span class="tool-name">Blender 3D</span>
+              <span class="tool-use">3D modelleme, sahne ve animasyon</span>
+            </div>
+            <div class="tool-row">
+              <span class="tool-name">Adobe After Effects</span>
+              <span class="tool-use">Motion graphics ve görsel efekt</span>
+            </div>
+            <div class="tool-row">
+              <span class="tool-name">Adobe Premiere Pro</span>
+              <span class="tool-use">Animasyon kurgusu ve ses tasarımı</span>
+            </div>
+            <div class="tool-row">
+              <span class="tool-name">Adobe InDesign</span>
+              <span class="tool-use">Dergi, broşür ve kitap mizanpajı</span>
+            </div>
+            <div class="tool-row">
+              <span class="tool-name">Figma</span>
+              <span class="tool-use">Web sitesi ve arayüz tasarımı</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- HAKKIMDA & ÖZET -->
-  <section class="about-sec">
+  <!-- ABOUT & CONTACT -->
+  <section id="iletisim" class="section-block">
     <div class="container">
-      <div class="about-grid">
-        <div class="manifesto-box">
-          <span class="sec-eyebrow">HAKKIMDA // BIO</span>
-          <h3>2 Boyutlu Tipografiden 3 Boyutlu Sürreal Sahneler Üretmeye.</h3>
+      <div class="section-head">
+        <div>
+          <span class="section-label">İletişim</span>
+          <h2 class="section-title">Hakkımda ve bağlantılar</h2>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="about-copy">
           <p>
-            Tasarım pratiğimde güçlü bir kavramsal fikri; ister bir kahve markasının vitrininde (<strong>MURA</strong>), ister bir gençlik projesinin router metaforunda (<strong>GYV</strong>), ister <strong>Blender</strong>'da modellenmiş mistik bir ormanda izleyiciyle buluşturmayı seviyorum.
+            Basılı grafik tasarım disiplinini 3 boyutlu sahneleme ve hareketli görüntülerle birleştirerek markalar için tutarlı görsel dünyalar kurguluyorum.
           </p>
-          <p style="margin-bottom: 0;">
-            Geleneksel grafik tasarım ve basılı yayın mizanpajı disiplinini, 3D animasyon ve hareketli grafik (motion) araçlarıyla birleştirerek markalar için çok katmanlı görsel dünyalar kurguluyorum.
+          <p>
+            Bir kahve markasının sokak vitrininden (MURA Coffee) bir teknoloji firmasının kurumsal kimliğine (NeoWare), çok sayfalı dergi mizanpajlarından Blender'da modellenmiş kısa animasyonlara kadar her projede tipografi, malzeme ve ışık dengesine odaklanıyorum.
+          </p>
+          <p>
+            Tam zamanlı pozisyonlar, marka kimliği projeleri veya 3D görselleştirme iş birlikleri için e-posta ya da LinkedIn üzerinden ulaşabilirsiniz.
           </p>
         </div>
 
-        <div class="cred-list">
-          <div class="cred-item">
-            <div>
-              <strong>Kurumsal Kimlik &amp; Marka Tasarımı</strong>
-              <span>MURA Coffee · NeoWare · GYV (Geleceğine Yön Ver) · Nar Yayınları</span>
-            </div>
-            <span class="cred-tag">BRANDING</span>
-          </div>
+        <div class="contact-list">
+          <a href="mailto:beyzazngz@gmail.com" class="contact-row">
+            <span class="c-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </span>
+            <span class="c-label">E-posta</span>
+            <span class="c-val">beyzazngz@gmail.com</span>
+            <span class="c-arr">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
 
-          <div class="cred-item">
-            <div>
-              <strong>3D Animasyon &amp; Görsel Efekt (VFX)</strong>
-              <span>Termal Kamera · Sürreal Sabun · Glitching TV · Samurai Witch · Keman Serisi</span>
-            </div>
-            <span class="cred-tag">BLENDER &amp; AE</span>
-          </div>
+          <a href="https://www.linkedin.com/in/beyzanur-%C5%9Fengezer-6b8a55291/" target="_blank" rel="noopener" class="contact-row">
+            <span class="c-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </span>
+            <span class="c-label">LinkedIn</span>
+            <span class="c-val">linkedin.com/in/beyzanur-şengezer-6b8a55291</span>
+            <span class="c-arr">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
 
-          <div class="cred-item">
-            <div>
-              <strong>Yayıncılık, Dergi &amp; Etkinlik Tasarımı</strong>
-              <span>Dergi Kapağı &amp; Mizanpaj · Akbank Mayıs Takvimi · Çocuk Kitabı Kapağı</span>
-            </div>
-            <span class="cred-tag">EDITORIAL</span>
-          </div>
+          <a href="https://beyzanursengezer.myportfolio.com/work" target="_blank" rel="noopener" class="contact-row">
+            <span class="c-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                <path d="M3 9h18M9 21V9"></path>
+              </svg>
+            </span>
+            <span class="c-label">Adobe Portfolio</span>
+            <span class="c-val">beyzanursengezer.myportfolio.com</span>
+            <span class="c-arr">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
 
-          <div class="cred-item">
-            <div>
-              <strong>Dijital Medya, İllüstrasyon &amp; Web Arayüzü</strong>
-              <span>Metahuman Web Sitesi · Kozmetik &amp; Marka Sosyal Medya · 10+ Özgün İllüstrasyon</span>
-            </div>
-            <span class="cred-tag">DIGITAL &amp; UI</span>
-          </div>
+          <a href="https://github.com/Bejzush" target="_blank" rel="noopener" class="contact-row">
+            <span class="c-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+            </span>
+            <span class="c-label">GitHub</span>
+            <span class="c-val">github.com/Bejzush</span>
+            <span class="c-arr">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- İLETİŞİM & SOSYAL BAĞLANTILAR -->
-  <section id="iletisim" class="contact-sec">
+  <!-- FOOTER -->
+  <footer class="site-footer">
     <div class="container">
-      <div class="contact-banner">
-        <div>
-          <span class="sec-eyebrow">İLETİŞİM // CONTACT</span>
-          <h2 class="cb-title">Yeni Bir Projeyi <em>Birlikte</em> Tasarlayalım.</h2>
-          <p class="cb-sub">
-            Marka kimliği, 3D görselleştirme, sosyal medya tasarımı veya tam zamanlı/freelance iş birlikleri için bana doğrudan ulaşabilirsiniz.
-          </p>
-        </div>
-
-        <div class="cb-links">
-          <a href="mailto:beyzazngz@gmail.com" class="contact-tile">
-            <div class="ct-left">
-              <small>DOĞRUDAN E-POSTA</small>
-              <strong>beyzazngz@gmail.com</strong>
-            </div>
-            <span>↗</span>
-          </a>
-
-          <a href="https://www.linkedin.com/in/beyzanur-%C5%9Fengezer-6b8a55291/" target="_blank" rel="noopener" class="contact-tile">
-            <div class="ct-left">
-              <small>PROFESYONEL AĞ</small>
-              <strong>LinkedIn / Beyzanur Şengezer</strong>
-            </div>
-            <span>↗</span>
-          </a>
-
-          <a href="https://beyzanursengezer.myportfolio.com/work" target="_blank" rel="noopener" class="contact-tile">
-            <div class="ct-left">
-              <small>ADOBE PORTFOLIO</small>
-              <strong>beyzanursengezer.myportfolio.com</strong>
-            </div>
-            <span>↗</span>
-          </a>
-
-          <a href="https://github.com/Bejzush" target="_blank" rel="noopener" class="contact-tile">
-            <div class="ct-left">
-              <small>GITHUB</small>
-              <strong>github.com/Bejzush</strong>
-            </div>
-            <span>↗</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>© <span id="year"></span> BEYZANUR ŞENGEZER — GRAFİK TASARIM &amp; 3D PORTFOLYO</span>
-        <span>İSTANBUL, TÜRKİYE</span>
+      <div class="footer-inner">
+        <span>© <span id="year"></span> Beyzanur Şengezer · İstanbul</span>
+        <span>Unslopped with <a href="https://github.com/heydamir/unslop" target="_blank" rel="noopener">unslop</a> by <a href="https://x.com/heydamir" target="_blank" rel="noopener">@heydamir</a> (CC BY 4.0)</span>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <!-- FULL-SCREEN PROJE SERGİ & VİDEO MODAL -->
-  <aside class="ex-modal" id="exModal" aria-hidden="true">
-    <div class="ex-topbar">
-      <span class="ex-topbar-title" id="mTopCat">01 // PROJE DETAYI</span>
-      <button class="ex-close-btn" id="mCloseBtn" type="button">KAPAT ✕</button>
+  <!-- PROJECT EXHIBITION MODAL SHEET -->
+  <aside class="modal-sheet" id="projectModal" aria-hidden="true">
+    <div class="modal-bar">
+      <div class="modal-bar-inner">
+        <span class="modal-meta" id="mColophon">Kat. 1</span>
+        <button class="btn-nav" id="mClose" type="button">
+          <span>Kapat</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <div class="ex-content">
-      <div class="ex-header">
-        <span class="cat" id="mCat"></span>
-        <h2 id="mTitle"></h2>
-        <p id="mDesc"></p>
-        <div class="ex-stories" id="mStories"></div>
+    <div class="modal-body">
+      <div class="modal-header">
+        <span class="modal-cat" id="mCat"></span>
+        <h2 class="modal-title" id="mTitle"></h2>
+        <p class="modal-desc" id="mDesc"></p>
+        <div class="modal-notes" id="mNotes"></div>
       </div>
 
-      <!-- Varsa Adobe CCV Video Oynatıcıları -->
-      <div class="ex-videos" id="mVideos"></div>
+      <div class="modal-videos" id="mVideos"></div>
+      <div class="modal-gallery" id="mGallery"></div>
 
-      <!-- Tüm Yüksek Çözünürlüklü Proje Görselleri -->
-      <div class="ex-gallery" id="mGallery"></div>
-
-      <div class="ex-nav-footer">
-        <button class="btn-outline" id="mPrevBtn" type="button">← ÖNCEKİ PROJE</button>
-        <button class="btn-lime" id="mNextBtn" type="button">SONRAKİ PROJE →</button>
+      <div class="modal-footer-nav">
+        <button class="btn-secondary" id="mPrev" type="button">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+          <span>Önceki çalışma</span>
+        </button>
+        <button class="btn-primary" id="mNext" type="button">
+          <span>Sonraki çalışma</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
       </div>
     </div>
   </aside>
@@ -1715,55 +1536,42 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 1. Açık / Koyu Tema Değiştirici
-    const themeBtn = document.getElementById('themeBtn');
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const themeLabel = document.getElementById('themeLabel');
     const root = document.documentElement;
-    themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+
+    themeToggle.addEventListener('click', () => {
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      const next = isDark ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
+      themeLabel.textContent = next === 'dark' ? 'Açık tema' : 'Koyu tema';
     });
 
-    // 2. Manyetik Özel İmleç Rozeti
-    const badge = document.getElementById('cursor-badge');
-    window.addEventListener('mousemove', (e) => {
-      badge.style.left = e.clientX + 'px';
-      badge.style.top = e.clientY + 'px';
-    });
+    // Category Filter
+    const filterTabs = document.querySelectorAll('.filter-tab');
+    const projectCards = document.querySelectorAll('.project-card');
 
-    document.querySelectorAll('[data-cursor]').forEach((el) => {
-      el.addEventListener('mouseenter', () => {
-        badge.textContent = el.getAttribute('data-cursor');
-        badge.classList.add('active');
-      });
-      el.addEventListener('mouseleave', () => {
-        badge.classList.remove('active');
-      });
-    });
-
-    // 3. Kategori Filtreleme
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const workCards = document.querySelectorAll('.work-card');
-
-    filterBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const f = btn.getAttribute('data-filter');
-        workCards.forEach((card) => {
-          const match = f === 'all' || card.getAttribute('data-cat') === f;
+    filterTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        filterTabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const match = filter === 'all' || card.getAttribute('data-cat') === filter;
           card.classList.toggle('hidden', !match);
         });
       });
     });
 
-    // 4. BEYZANUR ŞENGEZER'İN 8 GERÇEK PROJESİ VE TÜM GÖRSEL/VİDEO VERİLERİ
-    const portfolioProjects = [
+    // All 8 Real Projects from beyzanursengezer.myportfolio.com
+    const projects = [
       {
-        num: '01 // BRANDING',
-        cat: 'Marka Kimliği · Ambalaj · Açıkhava Reklam',
+        colophon: 'Kat. 1 — 14 görsel · Illustrator, Photoshop',
+        cat: 'Marka kimliği ve ambalaj tasarımı',
         title: 'MURA Coffee',
-        desc: '"breathe ✦ sip ✦ repeat" mottosuyla kurgulanan MURA Coffee için logo tasarımı, mağaza vitrin afişleri, soğuk/sıcak içecek ambalajları, menü ve kurumsal kimlik uygulamaları.',
-        stories: [],
+        desc: 'Yeni nesil kahve markası MURA Coffee için hazırlanan logo sistemi, mağaza cephe ve vitrin afişleri, soğuk ve sıcak içecek bardak ambalajları, menü ve kurumsal uygulama çalışmaları.',
+        notes: [],
         videos: [],
         images: [
           'https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/1742f8f0-528b-4a0a-b97b-af3e62fc0a78_rw_1920.jpg?h=0dc6b573f50df7de1d9e659a21d2feeb',
@@ -1783,11 +1591,11 @@
         ]
       },
       {
-        num: '02 // CORPORATE IDENTITY',
-        cat: 'Kurumsal Kimlik · Teknoloji Markası',
+        colophon: 'Kat. 2 — 13 görsel · Illustrator, Photoshop',
+        cat: 'Kurumsal kimlik sistemi',
         title: 'NeoWare',
-        desc: 'NeoWare teknoloji markası için tasarlanan dinamik geometrik amblem, neon-lime ve mat karbon renk sistemi, kartvizit, kurumsal kırtasiye, araç/açıkhava giydirme ve dijital kimlik uygulamaları.',
-        stories: [],
+        desc: 'Teknoloji markası NeoWare için geliştirilen amblem ve logotype, kartvizit, antetli kağıt, zarf, kurumsal dosya, promosyon ürünleri ve açıkhava pano uygulamaları.',
+        notes: [],
         videos: [],
         images: [
           'https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/bad4212f-cace-415e-9481-12e72135c7e5_rw_1920.jpg?h=1467a8db8d6fdf62b687d4e23ac8fe20',
@@ -1806,13 +1614,14 @@
         ]
       },
       {
-        num: '03 // CORPORATE & PRINT',
-        cat: 'Marka Konsepti · Logo · Broşür · Kurumsal Set',
-        title: 'GYV (Geleceğine Yön Ver) & Nar Yayınları',
-        desc: 'GYV\'nin açılımı "Geleceğine Yön Ver" olup anlamını ve görünümünü Router\'dan (yön veren, yol gösteren cihaz) almıştır. Gençlere ve çocuklara yol gösterici bir rehber vizyonuyla logo tasarımında kablolarla birbirine bağlı modem/router formu stilize edilmiştir.',
-        stories: [
-          { title: 'GYV Logo & Kimlik', text: 'Router metaforundan esinlenen amblem, kurumsal yaka kartlığı ve çok kırımlı bilgilendirme broşürü.' },
-          { title: 'Nar Yayınları Kimlik', text: 'Yayınevi için hazırlanan antetli kağıt, zarf, kartvizit ve kurumsal dosya tasarımı.' }
+        colophon: 'Kat. 3 — 10 görsel, 1 video · Illustrator, InDesign',
+        cat: 'Kurumsal kimlik ve basılı materyal',
+        title: 'GYV (Geleceğine Yön Ver) ve Nar Yayınları',
+        desc: 'GYV açılımı "Geleceğine Yön Ver" olup anlamını ve görünümünü yönlendirici cihaz olan Router\'dan almıştır. Gençlere ve çocuklara rehberlik eden proje kimliğinde kablolarla birbirine bağlı modem formları logo sistemine dönüştürülmüştür.',
+        notes: [
+          { title: 'GYV logo ve yaka kartlığı', text: 'Router metaforundan türetilen amblem, etkinlik yaka kartlığı ve kurumsal renk sistemi.' },
+          { title: 'Üç kırımlı broşür', text: 'Proje hedeflerini ve eğitim modüllerini tanıtan basılı broşür mizanpajı.' },
+          { title: 'Nar Yayınları kimliği', text: 'Yayınevi için hazırlanan kartvizit, antetli kağıt, zarf ve dosya seti.' }
         ],
         videos: [
           'https://www-ccv.adobe.io/v1/player/ccv/V_Qr_oJvoQ9/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View'
@@ -1831,14 +1640,14 @@
         ]
       },
       {
-        num: '04 // 3D & MOTION',
-        cat: 'Blender 3D · After Effects · Premiere Pro · Photoshop',
-        title: '3D Dünyalar & Animasyon Serisi',
-        desc: 'Blender ile modellenip After Effects ve Premiere Pro ile kurgulanan 5 ayrı 3D animasyon ve görsel hikaye anlatımı projesi.',
-        stories: [
-          { title: 'Sürreal Sabun ("It\'s just a soap")', text: 'Sıradan bir sabunun dalgalanan sürreal atmosferde gizemli dönüşümünü konu alan Blender & Premiere Pro animasyonu.' },
-          { title: 'Samurai Witch & Termal Kamera', text: 'Sakura yaprakları ve fısıltılar arasında kadim bir Japon tapınağında beliren samuray kılıçlı mistik cadı sahnesi ve Termal Kamera animasyonu.' },
-          { title: 'Glitching TV & Kemanın İçsel Yolculuğu', text: 'After Effects ile hazırlanan Glitching TV modeli ve derin bir nehirde kayıkla ilerleyen karakterin kemanla buluşmasını anlatan 6 karelik 3D seri.' }
+        colophon: 'Kat. 4 — 7 video, 7 render · Blender, After Effects, Premiere Pro',
+        cat: '3D modelleme, sahneleme ve animasyon',
+        title: '3D Sahne ve Animasyon Serisi',
+        desc: 'Blender ile modellenip After Effects ve Premiere Pro ile kurgulanan beş ayrı 3D animasyon ve görsel hikaye çalışması.',
+        notes: [
+          { title: 'Sürreal Sabun', text: 'Sıradan bir sabunun dalgalanan sürreal atmosfer içindeki dönüşümünü konu alan Blender ve Premiere Pro animasyonu.' },
+          { title: 'Samurai Witch ve Termal Kamera', text: 'Sakura yaprakları arasında Japon tapınağında beliren samuray kılıçlı karakter animasyonu ve Termal Kamera çalışması.' },
+          { title: 'Glitching TV ve Keman Serisi', text: 'After Effects destekli Glitching TV modeli ve ormanda kayıkla ilerleyen karakterin kemanla buluşmasını anlatan 6 karelik seri.' }
         ],
         videos: [
           'https://www-ccv.adobe.io/v1/player/ccv/WAc9HUZZdRn/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View',
@@ -1860,11 +1669,11 @@
         ]
       },
       {
-        num: '05 // EDITORIAL DESIGN',
-        cat: 'Dergi Kapağı & Mizanpaj · Kitap Kapağı · Takvim',
-        title: 'Dergi, Yayın & Basın İlanı Tasarımları',
-        desc: 'Dergi kapağı, çok sayfalı iç içerik mizanpajı ve basın ilanı tasarımları; Nar Yayınları Çocuk Kitabı Kapağı ve Akbank Mayıs Ayı Etkinlik Takvimi çalışmaları.',
-        stories: [],
+        colophon: 'Kat. 5 — 9 görsel · InDesign, Photoshop',
+        cat: 'Editoryal tasarım ve yayıncılık',
+        title: 'Dergi, Kitap Kapağı ve Takvim',
+        desc: 'Dergi kapağı, iç sayfa mizanpajı ve basın ilanı tasarımları; Nar Yayınları çocuk kitabı kapağı ve Akbank Mayıs ayı etkinlik takvimi çalışmaları.',
+        notes: [],
         videos: [],
         images: [
           'https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/10089204-674e-488b-984e-840547c532b6_rw_3840.png?h=193631f19490e5cb2f5ef63c05f420ed',
@@ -1879,11 +1688,11 @@
         ]
       },
       {
-        num: '06 // POSTER DESIGN',
-        cat: 'Photoshop · Blender · Premiere Pro',
-        title: 'Deneysel Poster & Afiş Serisi',
-        desc: 'Adobe Photoshop görüntü manipülasyonu ile Blender 3D sahneleme ve Premiere Pro renk/efekt kurgusunun bir araya getirildiği deneysel poster serisi.',
-        stories: [],
+        colophon: 'Kat. 6 — 6 görsel · Photoshop, Blender, Premiere Pro',
+        cat: 'Afiş tasarımı ve görsel manipülasyon',
+        title: 'Afiş ve Görsel Manipülasyon',
+        desc: 'Adobe Photoshop görüntü manipülasyonu ile Blender 3D sahneleme ve Premiere Pro renk kurgusunun bir araya getirildiği poster çalışmaları.',
+        notes: [],
         videos: [],
         images: [
           'https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/54a30f82-6faa-4544-a0b3-b30beca865aa_rw_3840.png?h=7f12ad11cea7e059a75c310aa007e44e',
@@ -1895,11 +1704,11 @@
         ]
       },
       {
-        num: '07 // ILLUSTRATION',
-        cat: 'Dijital İllüstrasyon · Karakter & Kompozisyon',
-        title: 'Dijital İllüstrasyon Koleksiyonu',
-        desc: 'Farklı doku, ışık ve renk kurgularıyla hazırlanan 10 parçalık özgün dijital illüstrasyon ve karakter tasarımı seçkisi.',
-        stories: [],
+        colophon: 'Kat. 7 — 10 görsel · Illustrator, Photoshop',
+        cat: 'Dijital illüstrasyon ve karakter tasarımı',
+        title: 'Dijital İllüstrasyon Seçkisi',
+        desc: 'Farklı doku, ışık ve renk kurgularıyla hazırlanan 10 parçalık özgün dijital illüstrasyon ve karakter tasarımı koleksiyonu.',
+        notes: [],
         videos: [],
         images: [
           'https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/4a421547-7579-48f3-8820-7d00d5cad7b8_rw_3840.png?h=5ceebcbb87e2fe7ccf4581414c8ebb33',
@@ -1915,11 +1724,11 @@
         ]
       },
       {
-        num: '08 // SOCIAL MEDIA & WEB UI',
-        cat: 'Sosyal Medya Kampanyaları · Metahuman Web Sitesi',
-        title: 'Sosyal Medya & Web Tasarımı',
-        desc: 'Markalar için hazırlanan sosyal medya içerik ve kampanya görselleri, kozmetik/güzellik stüdyosu post serileri ve Metahuman Web Sitesi arayüz tasarımı.',
-        stories: [],
+        colophon: 'Kat. 8 — 18 görsel · Photoshop, Illustrator, Figma',
+        cat: 'Sosyal medya kampanyaları ve web arayüzü',
+        title: 'Sosyal Medya ve Web Arayüzü',
+        desc: 'Markalar için hazırlanan sosyal medya içerik ve kampanya görselleri, güzellik stüdyosu hizmet tanıtım serileri ve Metahuman web sitesi arayüz tasarımı.',
+        notes: [],
         videos: [],
         images: [
           'https://cdn.myportfolio.com/16035837-5a7a-4a45-a2c2-e7350cee0bb1/d8ea7cd4-0c10-4984-a712-bd8f33d96e08_rw_3840.png?h=9d4d4c6c0403b16516899857bee902df',
@@ -1944,67 +1753,75 @@
       }
     ];
 
-    const exModal = document.getElementById('exModal');
-    let activeIdx = 0;
+    const modal = document.getElementById('projectModal');
+    let currentIdx = 0;
 
-    function renderProjectModal(index) {
-      activeIdx = (index + portfolioProjects.length) % portfolioProjects.length;
-      const p = portfolioProjects[activeIdx];
-      document.getElementById('mTopCat').textContent = `${p.num} — ${p.title}`;
+    function renderModal(idx) {
+      currentIdx = (idx + projects.length) % projects.length;
+      const p = projects[currentIdx];
+      document.getElementById('mColophon').textContent = p.colophon;
       document.getElementById('mCat').textContent = p.cat;
       document.getElementById('mTitle').textContent = p.title;
       document.getElementById('mDesc').textContent = p.desc;
 
-      const storiesEl = document.getElementById('mStories');
-      storiesEl.innerHTML = (p.stories || []).map((s) => `
-        <div class="story-box">
-          <h4>${s.title}</h4>
-          <p>${s.text}</p>
+      const notesEl = document.getElementById('mNotes');
+      notesEl.innerHTML = (p.notes || []).map((n) => `
+        <div class="note-card">
+          <h4>${n.title}</h4>
+          <p>${n.text}</p>
         </div>
       `).join('');
+      notesEl.style.display = p.notes && p.notes.length ? 'grid' : 'none';
 
       const videosEl = document.getElementById('mVideos');
       videosEl.innerHTML = (p.videos || []).map((v) => `
-        <div class="video-frame">
-          <iframe src="${v}" allowfullscreen loading="lazy" title="${p.title} Video"></iframe>
+        <div class="video-box">
+          <iframe src="${v}" allowfullscreen loading="lazy" title="${p.title} video"></iframe>
         </div>
       `).join('');
+      videosEl.style.display = p.videos && p.videos.length ? 'grid' : 'none';
 
       const galleryEl = document.getElementById('mGallery');
-      galleryEl.innerHTML = p.images.map((imgUrl, i) => `
+      galleryEl.innerHTML = p.images.map((url, i) => `
         <figure>
-          <img src="${imgUrl}" alt="${p.title} — Görsel ${i + 1}" loading="lazy" />
+          <img src="${url}" alt="${p.title} — Görsel ${i + 1}" loading="lazy" />
         </figure>
       `).join('');
 
-      exModal.scrollTo({ top: 0, behavior: 'smooth' });
+      modal.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function openModal(index) {
-      renderProjectModal(index);
-      exModal.classList.add('open');
-      exModal.setAttribute('aria-hidden', 'false');
+    function openProject(idx) {
+      renderModal(idx);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
 
-    function closeModal() {
-      exModal.classList.remove('open');
-      exModal.setAttribute('aria-hidden', 'true');
+    function closeProject() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
       document.getElementById('mVideos').innerHTML = '';
       document.body.style.overflow = '';
     }
 
     document.querySelectorAll('.open-project').forEach((el) => {
       el.addEventListener('click', () => {
-        openModal(parseInt(el.getAttribute('data-id') || '0', 10));
+        openProject(parseInt(el.getAttribute('data-id') || '0', 10));
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openProject(parseInt(el.getAttribute('data-id') || '0', 10));
+        }
       });
     });
 
-    document.getElementById('mCloseBtn').addEventListener('click', closeModal);
-    document.getElementById('mPrevBtn').addEventListener('click', () => renderProjectModal(activeIdx - 1));
-    document.getElementById('mNextBtn').addEventListener('click', () => renderProjectModal(activeIdx + 1));
+    document.getElementById('mClose').addEventListener('click', closeProject);
+    document.getElementById('mPrev').addEventListener('click', () => renderModal(currentIdx - 1));
+    document.getElementById('mNext').addEventListener('click', () => renderModal(currentIdx + 1));
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && exModal.classList.contains('open')) closeModal();
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeProject();
     });
   </script>
 </body>
